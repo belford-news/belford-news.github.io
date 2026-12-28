@@ -75,6 +75,11 @@ article{scroll-margin-top:18px}
 
 .city-column{margin:1.3em 0;padding:.6em 1em;border-inline-start:3px solid currentColor;background:rgba(138,114,75,.08)}
 .city-column h3{margin:.3em 0}.city-column small{font-size:.8em;white-space:nowrap}
+
+.storyLink{display:inline-block;margin:.35em 0 .9em;padding:.65em .9em;background:#173e3e;color:#fffaf0;
+font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
+.storyLink:hover,.storyLink:focus-visible{background:#873e29;text-decoration:underline}
+#D028-picture{scroll-margin-top:1rem}
 </style></head><body>
 <header id="top"><div class="meta"><span>第33日　火曜日</span><span>◆</span><span>第32日の街から</span></div>
 <h1>ベルフォード通信</h1><div class="en">THE BELFORD CHRONICLE</div>
@@ -183,7 +188,7 @@ article{scroll-margin-top:18px}
 <div class="tools"><span>全4記事</span><button class="expand">すべて展開</button><button class="collapse" disabled>すべて折りたたむ</button></div>
 <article data-id="D028-taste"><h3>形が悪ければ半値か　ロゼ、二つの梨の味を入れ替える</h3><p>27日の市場でロゼが二つの梨の品質を入れ替え、形の良い方を渋くしてみせた。形だけで半値を付けるのはおかしいと、果物売りと口論になったためだ。</p><details><summary>続きを読む</summary><p>売れ残れば捨てるのは自分だと店主は譲らなかった。銀車輪商会の店員が、売り物は店のものだとロゼを諭した。15分後に梨は元に戻り、客の購入も店の損もなかった。店主は次回、味見用に一つ出すと約束した。</p></details></article>
 <article data-id="D028-six"><h3>自動盾、無人試験で六回とも停止　再開日は教員の協議へ</h3><p>27日、学院で自動盾の主系と予備系を別々に点検し、それぞれ三回すべての停止を確認した。</p><details><summary>続きを読む</summary><p>午前９時半に主系を試し、10時15分からは主系を切ったまま予備系を試した。アガタが記録に残したのは、この日の六回の結果までだった。人が参加する演習をいつ再開するかは、翌朝の教員の協議に委ねられた。</p></details></article>
-<article data-id="D028-picture"><h3>母娘が「雨の橋」の展示室を確認　絵には触れず</h3><p>27日午後、レティシアとリネットが美術商の会を公開時間中に訪れ、雨の橋を描いた絵が二階の奥に掛かっていることを確認した。</p><details><summary>続きを読む</summary><p>部屋の窓は一つ。午後３時半には係員が戸口に立っていた。レティシアが見送りを考える一方、リネットは絵の中の橋から見える窓を覚えて帰った。母娘はこの日、絵には手を触れなかった。</p></details></article>
+<article data-id="D028-picture" id="D028-picture"><h3>母娘が「雨の橋」の展示室を確認　絵には触れず</h3><p>27日午後、レティシアとリネットが美術商の会を公開時間中に訪れ、雨の橋を描いた絵が二階の奥に掛かっていることを確認した。</p><a class="storyLink" href="D028-picture.html">小説を読む　『怪盗は手をつながない』 →</a><details><summary>続きを読む</summary><p>部屋の窓は一つ。午後３時半には係員が戸口に立っていた。レティシアが見送りを考える一方、リネットは絵の中の橋から見える窓を覚えて帰った。母娘はこの日、絵には手を触れなかった。</p></details></article>
 <article data-id="D028-sound"><h3>荷を一つに減らして再入坑　水音を聞いて引き返す</h3><p>27日朝、〈継ぎ縄〉の二人がマルタに教わった道を進むと、前日の話と違って奥から水音がした。壁には膝より下に濡れた跡があった。</p><details><summary>続きを読む</summary><p>午前９時35分、二人は先へ踏み込むのをやめ、荷を失わずに地上へ戻った。後から来た登録者も同じ道で床の沈みを確認した。二組は顔を合わせず、無登録の二人が先に来ていたことは伝わらなかった。</p></details></article>
 <aside><details><summary>第28日の市民版</summary>
 <p class="date">第28日（木）　午前6時30分発行　｜　第27日 20:00締切（復刻版）</p><h3>記録館の地図で道順当て　親子で楽しめる地図の見方</h3><p>公開地図の上で出発点と行き先を決め、片方が伝えた曲がり角をもう片方が指でたどる。街の道を覚えたい親子に向く遊びだ。</p><h3>古い地図にしかない道を歩く会</h3><p>記録館の地図を写した一行が、今は建物でふさがれた路地の跡をたどった。反対側に回ると石畳が数歩分だけ残っていた。</p><h3>写し絵の紙を窓辺で貸し出し</h3><p>地図に紙を重ねる練習用に小さな見本が置かれた。原図には直接線を引かないよう呼びかけている。</p><h3>【記者の目】ルチア・ケイル</h3><p>今の図では行き止まりの場所を、昔の図で通り抜けた。道を一本消す前の街を知っている人と、もう一度歩いてみたい。</p>
@@ -443,6 +448,15 @@ for(const tab of tabs){
 }
 const picker=document.querySelector('#issuePicker');
 picker.onchange=()=>document.querySelector('nav [aria-controls="archive"]').click();
+
+function returnToPicture(){
+  if(location.hash!=='#D028-picture') return;
+  picker.value='28';
+  picker.onchange();
+  document.getElementById('D028-picture').scrollIntoView();
+}
+window.addEventListener('hashchange',returnToPicture);
+returnToPicture();
 for(const bar of document.querySelectorAll('.tools')){
   const stories=[...bar.parentElement.querySelectorAll('article details')];
   const expand=bar.querySelector('.expand'), collapse=bar.querySelector('.collapse');
@@ -484,6 +498,7 @@ for(const bar of document.querySelectorAll('.tools')){
     notice.setAttribute('role','status');
     article.querySelector('details').after(group,notice);
     for(const type of kinds){
+      if(type.kind==='novel' && article.id==='D028-picture') continue;
       const button=element('button');
       const item={article,type,button,notice};
       buttons.push(item);
