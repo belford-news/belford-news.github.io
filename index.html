@@ -28,11 +28,36 @@ footer{border-top:4px double;padding:16px 0 32px;font-size:12px}a{color:inherit}
 #city{max-width:700px;margin:36px auto 64px}#city h2{text-align:center}#city .date{text-align:center;font-size:14px}#city h3{border-top:1px solid;padding-top:20px;font-size:23px}
 @media(max-width:900px){.pair article{display:block}.pair svg{width:35%;float:right;margin:0 0 8px 12px}.lead{display:block}.lead svg{margin-bottom:18px}}
 @media(max-width:650px){header{padding-top:14px}.meta{font-size:12px}.en{font-size:10px;letter-spacing:.32em;margin-bottom:14px}nav{margin-bottom:16px}nav button{font-size:14px}.pair{display:block;padding:0}.pair article{padding:24px 0;display:flow-root}.pair article+article{border-top:1px solid #b6afa0}.pair svg{width:29%}p{font-size:16px}.lead h2{font-size:clamp(23px,6.3vw,30px)}.tag{font-size:13px}footer{font-size:11px}}
+
+nav{margin-bottom:0}
+.tools{display:flex;align-items:center;gap:16px;margin:6px 0 12px;color:#93402b}
+.tools span{margin-right:auto;font:600 13px system-ui;color:#49605c}
+.tools button{padding:9px 0;border:0}
+.tools button:hover:not(:disabled){text-decoration:underline}
+button:disabled{color:#746f63;cursor:default;font-weight:400}
+.reading{max-width:720px;margin:36px auto 64px}
+.reading h2{text-align:center;font-size:30px}
+.reading h3{font-size:22px;margin:0}
+.reading article,.reading aside{padding:20px 0;border-top:1px solid #b6afa0}
+.reading aside{margin-top:16px}
+aside summary{font-size:18px}
+@media(max-width:650px){
+nav{gap:0;justify-content:space-between}
+nav button{font-size:clamp(11px,3.38vw,14px);padding:12px 0;white-space:nowrap}
+.tools{gap:12px;margin:3px 0 9px}.tools button,.tools span{font-size:13px}
+.reading h2{font-size:24px}
+}
 </style></head><body>
 <header id="top"><div class="meta"><span>第 31 日　日曜日</span><span>◆</span><span>第30日の街から</span></div>
 <h1>ベルフォード通信</h1><div class="en">THE BELFORD CHRONICLE</div>
-<nav aria-label="紙面"><button aria-pressed="true">一般版</button><button aria-pressed="false">ダイジェスト</button><button aria-pressed="false">市民版</button></nav></header>
-<main><section id="news" aria-label="一般版"><article class="lead"><svg viewBox="0 0 600 350" role="img" aria-label="朝市の街並みと赤い片耳飾り">
+<nav aria-label="紙面">
+<button aria-controls="news" aria-pressed="true">最新号</button>
+<button aria-controls="city" aria-pressed="false">市民版</button>
+<button aria-controls="archive" aria-pressed="false">バックナンバー</button>
+<button aria-controls="popular" aria-pressed="false">人気記事</button>
+<button aria-controls="novels" aria-pressed="false">小説一覧</button>
+</nav></header>
+<main><section id="news" aria-label="最新号"><div class="tools"><span>全3記事</span><button class="expand">すべて展開</button><button class="collapse" disabled>すべて折りたたむ</button></div><article class="lead"><svg viewBox="0 0 600 350" role="img" aria-label="朝市の街並みと赤い片耳飾り">
 <defs><pattern id="stripe" width="23" height="18" patternUnits="userSpaceOnUse"><rect width="23" height="18" fill="#e5b468"/><rect width="11" height="18" fill="#b24b32"/></pattern><filter id="paper"><feTurbulence baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter></defs>
 <rect width="600" height="350" fill="#efd6a1"/><circle cx="290" cy="129" r="111" fill="#fff0c2"/>
 <path fill="#cc9d63" d="M0 126Q80 79 198 159Q339 102 410 120Q500 81 600 95V250H0"/>
@@ -45,15 +70,53 @@ footer{border-top:4px double;padding:16px 0 32px;font-size:12px}a{color:inherit}
 <path d="M0 -41Q-35 12 -58 44Q-92 111 0 137Q92 111 58 44Q35 12 0 -41Z" fill="#f7ce73" stroke="#643424" stroke-width="4"/>
 <path fill="#8f1822" d="M0 -23L51 55 42 97 0 124 -42 97 -51 55Z"/><path fill="#e44529" d="M0 -23L-51 55 -20 74 11 34Z"/><path fill="#bc2323" d="M11 34L-20 74 0 124 32 76Z"/><path fill="#5e1620" d="M32 76L51 55 42 97 0 124Z"/><path fill="#ffad66" d="M0 -23L-51 55 -27 42Z"/>
 <path fill="#fff6c6" d="M-26 19l4 23 16 5-16 4-4 22-4-22-18-4 18-5Z"/></g>
-<rect width="600" height="350" filter="url(#paper)" opacity=".14"/><rect x="8" y="8" width="584" height="334" stroke="#ffe3a1" fill="none"/></svg><div><div class="tag">街の事件簿</div><h2>探偵事務所に、<br>赤い片耳飾りの相談</h2><p>土曜日は、娘も受付に座る日だ。母娘のもとに、大朝市で落とし物をした人がやってきた。</p><details><summary>続きを読む</summary><p>朝九時、探偵事務所の受付には母と娘が並んでいた。そこへ持ち込まれたのは、大朝市での落とし物の相談。何をなくしたのか。十時半、二人が聞き取った品物の特徴は、赤い、片耳だけの耳飾り。人の行き交う市で、それをどこから探せばいいのだろう。</p></details></div></article><div class="pair"><article ><svg viewBox="0 0 160 160" role="img" aria-label="青の色見本"><rect width="160" height="160" fill="#dcb878"/><g transform="rotate(-16 80 90)"><rect x="28" y="23" width="72" height="106" fill="#fdf0c8"/><rect x="34" y="30" width="60" height="78" fill="#215476"/></g><g transform="rotate(14 80 90)"><rect x="64" y="32" width="70" height="105" fill="#fff5d8"/><rect x="70" y="38" width="58" height="77" fill="#5295a1"/><circle cx="98" cy="126" r="5" fill="#bb8240"/></g><rect width="160" height="160" filter="url(#paper)" opacity=".13"/></svg><div><div class="tag">市場だより</div><h2>注文の青と、見本の青</h2><p>延ばしてもらった納期が来た。ヴィオラが市場に持ってきたのは、品物と、もう一つ。</p><details><summary>続きを読む</summary><p>大朝市が始まって十五分。市場で注文主と向き合ったヴィオラは、正規の色見本を取り出す。注文に近い青を、言葉で説明する代わりに見せるためだ。色の違いをどう見るかは、品物を受け取る側に委ねられた。</p></details></div></article><article ><svg viewBox="0 0 160 160" role="img" aria-label="稽古台と足元"><rect width="160" height="160" fill="#dcb878"/><path fill="#efcd8b" d="M0 0H160V160H0Z"/><path fill="#983f30" d="M0 0H70Q60 60 26 84L41 160H0M160 0H90Q100 60 134 84L119 160H160"/><path fill="#253e3c" d="M39 121l26-23h54v24l-22 21H39Z"/><path fill="#be8549" d="M39 121l26-23h54l-22 23Z"/><path fill="#253e3c" d="M67 12l16 4-2 52 9 20q-8 10-37 8q-8-7 16-14l4-14Z"/><path stroke="#fff3cd" stroke-width="3" d="M46 90l-9-3m12 10-11 4m57-10 11-6m-9 14 12 3"/><rect width="160" height="160" filter="url(#paper)" opacity=".13"/></svg><div><div class="tag">舞台裏</div><h2>ピアは足音を消したい</h2><p>劇団の稽古場に、低い台が一つ。ピアが気にしているのは、跳ぶ高さよりも、床に戻る瞬間だ。</p><details><summary>続きを読む</summary><p>午後一時半、ピアは劇団の稽古場で一人、低い台から下りては耳を澄ませる。比べているのは、足が床に触れたときの音。ほんの短い着地の瞬間に、ピアは二十五分をかけた。</p></details></div></article></div></section><section hidden id="city"><h2>ベルフォード朝報　市民版</h2><p class="date">第31日（日）　午前6時30分発行　｜　第30日 20:00締切</p><h3>大朝市の忘れ物は拾得物窓口へ</h3><p>昨日の大朝市で落とし物をした方は、拾得物窓口にお尋ねください。品物の特徴や、最後に手にした場所を思い出しておくと、探す手掛かりになります。</p><h3>今朝9時から一般礼拝</h3><p>本日は日曜日です。一般礼拝は午前9時に始まります。</p></section></main>
+<rect width="600" height="350" filter="url(#paper)" opacity=".14"/><rect x="8" y="8" width="584" height="334" stroke="#ffe3a1" fill="none"/></svg><div><div class="tag">街の事件簿</div><h2>探偵事務所に、<br>赤い片耳飾りの相談</h2><p>土曜日は、娘も受付に座る日だ。母娘のもとに、大朝市で落とし物をした人がやってきた。</p><details><summary>続きを読む</summary><p>朝九時、探偵事務所の受付には母と娘が並んでいた。そこへ持ち込まれたのは、大朝市での落とし物の相談。何をなくしたのか。十時半、二人が聞き取った品物の特徴は、赤い、片耳だけの耳飾り。人の行き交う市で、それをどこから探せばいいのだろう。</p></details></div></article><div class="pair"><article ><svg viewBox="0 0 160 160" role="img" aria-label="青の色見本"><rect width="160" height="160" fill="#dcb878"/><g transform="rotate(-16 80 90)"><rect x="28" y="23" width="72" height="106" fill="#fdf0c8"/><rect x="34" y="30" width="60" height="78" fill="#215476"/></g><g transform="rotate(14 80 90)"><rect x="64" y="32" width="70" height="105" fill="#fff5d8"/><rect x="70" y="38" width="58" height="77" fill="#5295a1"/><circle cx="98" cy="126" r="5" fill="#bb8240"/></g><rect width="160" height="160" filter="url(#paper)" opacity=".13"/></svg><div><div class="tag">市場だより</div><h2>注文の青と、見本の青</h2><p>延ばしてもらった納期が来た。ヴィオラが市場に持ってきたのは、品物と、もう一つ。</p><details><summary>続きを読む</summary><p>大朝市が始まって十五分。市場で注文主と向き合ったヴィオラは、正規の色見本を取り出す。注文に近い青を、言葉で説明する代わりに見せるためだ。色の違いをどう見るかは、品物を受け取る側に委ねられた。</p></details></div></article><article ><svg viewBox="0 0 160 160" role="img" aria-label="稽古台と足元"><rect width="160" height="160" fill="#dcb878"/><path fill="#efcd8b" d="M0 0H160V160H0Z"/><path fill="#983f30" d="M0 0H70Q60 60 26 84L41 160H0M160 0H90Q100 60 134 84L119 160H160"/><path fill="#253e3c" d="M39 121l26-23h54v24l-22 21H39Z"/><path fill="#be8549" d="M39 121l26-23h54l-22 23Z"/><path fill="#253e3c" d="M67 12l16 4-2 52 9 20q-8 10-37 8q-8-7 16-14l4-14Z"/><path stroke="#fff3cd" stroke-width="3" d="M46 90l-9-3m12 10-11 4m57-10 11-6m-9 14 12 3"/><rect width="160" height="160" filter="url(#paper)" opacity=".13"/></svg><div><div class="tag">舞台裏</div><h2>ピアは足音を消したい</h2><p>劇団の稽古場に、低い台が一つ。ピアが気にしているのは、跳ぶ高さよりも、床に戻る瞬間だ。</p><details><summary>続きを読む</summary><p>午後一時半、ピアは劇団の稽古場で一人、低い台から下りては耳を澄ませる。比べているのは、足が床に触れたときの音。ほんの短い着地の瞬間に、ピアは二十五分をかけた。</p></details></div></article></div></section><section hidden id="city"><h2>ベルフォード朝報　市民版</h2><p class="date">第31日（日）　午前6時30分発行　｜　第30日 20:00締切</p><h3>大朝市の忘れ物は拾得物窓口へ</h3><p>昨日の大朝市で落とし物をした方は、拾得物窓口にお尋ねください。品物の特徴や、最後に手にした場所を思い出しておくと、探す手掛かりになります。</p><h3>今朝9時から一般礼拝</h3><p>本日は日曜日です。一般礼拝は午前9時に始まります。</p></section>
+<section hidden id="archive" class="reading">
+<h2>第30日　土曜日</h2>
+<div class="tools"><span>全3記事</span><button class="expand">すべて展開</button><button class="collapse" disabled>すべて折りたたむ</button></div>
+<article><h3>ばねを抜いた箱</h3><p>朝食を終えたサビナが、父に見せたいものを工房に持ってきた。試すのは、箱から部品をひとつ減らす工夫だ。</p><details><summary>続きを読む</summary><p>朝八時すぎ。サビナは試作の箱を前に、父に相談を持ちかけた。二人がまず外したのは、箱のばね。開けて、閉めて、もう一度。朝食のあとの二十分を、父と娘は箱の開け閉めに費やした。</p></details></article>
+<article><h3>中庭の小さな勝負</h3><p>昼休みの初等学校。ユノとネムが勝負に使うのは、手のひらに収まる石だった。</p><details><summary>続きを読む</summary><p>昼の十二時十五分、学校の中庭でユノとネムの石並べが始まった。一つ置けば、次は相手の番。二人が石を並べているうちに、時計の針は午後一時を指そうとしていた。</p></details></article>
+<article><h3>神殿に咲く布の花</h3><p>ティナとマリエの手元には、もう一輪ぶんの布がある。</p><details><summary>続きを読む</summary><p>午後三時、神殿でティナとマリエが布の花づくりに取りかかった。一輪目に続く、二輪目だ。今度はどんな花が咲くだろう。</p></details></article>
+<aside><details><summary>第30日の市民版</summary><p>第30日（土）　午前6時30分発行　｜　第29日 20:00締切</p><h3>大朝市は今朝8時から</h3><p>本日、土曜の大朝市が午前8時に始まります。</p><h3>明朝9時から一般礼拝</h3><p>日曜日の一般礼拝は、明日午前9時からです。</p></details></aside>
+</section>
+<section hidden id="popular" class="reading"><h2>人気記事</h2><p>投票が始まると、「いいね」と「小説化希望」それぞれのランキングをここに掲載します。</p></section>
+<section hidden id="novels" class="reading"><h2>小説一覧</h2><p>まだ公開された小説はありません。新聞の記事から生まれた小説を、元の記事と一緒にここに掲載します。</p></section>
+</main>
 <footer><span>ベルフォード通信　｜　第31日</span><a href="#top">紙面の先頭へ ↑</a></footer>
 <script>
-const buttons=document.querySelectorAll('nav button'), stories=document.querySelectorAll('details');
-buttons.forEach((b,i)=>b.onclick=()=>{
-buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
-document.querySelector('#news').hidden=i===2;
-document.querySelector('#city').hidden=i!==2;
-stories.forEach(el=>el.open=i===1);
-});
-stories.forEach(el=>el.ontoggle=()=>el.querySelector('summary').textContent=el.open?'閉じる':'続きを読む');
+const tabs=document.querySelectorAll('nav button');
+const label=document.querySelector('.meta span');
+const caption=document.querySelector('.meta span:last-child');
+const footer=document.querySelector('footer span');
+for(const tab of tabs){
+  tab.onclick=()=>{
+    for(const other of tabs){
+      const active=other===tab;
+      other.setAttribute('aria-pressed',String(active));
+      document.getElementById(other.getAttribute('aria-controls')).hidden=!active;
+    }
+    const id=tab.getAttribute('aria-controls');
+    const day=id==='archive'?30:['news','city'].includes(id)?31:null;
+    label.textContent=day===30?'第 30 日　土曜日':day?'第 31 日　日曜日':'ベルフォード通信';
+    caption.textContent=id==='city'?'午前6時30分発行':day?'第'+(day-1)+'日の街から':tab.textContent;
+    document.title=footer.textContent='ベルフォード通信　｜　'+(day?'第'+day+'日　':'')+tab.textContent;
+  };
+}
+for(const bar of document.querySelectorAll('.tools')){
+  const stories=[...bar.parentElement.querySelectorAll('article details')];
+  const expand=bar.querySelector('.expand'), collapse=bar.querySelector('.collapse');
+  function update(){
+    expand.disabled=stories.every(story=>story.open);
+    collapse.disabled=stories.every(story=>!story.open);
+    for(const story of stories) story.querySelector('summary').textContent=story.open?'閉じる':'続きを読む';
+  }
+  function setAll(open){
+    for(const story of stories) story.open=open;
+    update();
+  }
+  expand.onclick=()=>setAll(true);
+  collapse.onclick=()=>setAll(false);
+  for(const story of stories) story.ontoggle=update;
+  update();
+}
 </script></body></html>
