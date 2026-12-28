@@ -80,6 +80,9 @@ article{scroll-margin-top:18px}
 font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 .storyLink:hover,.storyLink:focus-visible{background:#873e29;text-decoration:underline}
 #D024-saucer,#D028-picture{scroll-margin-top:1rem}
+
+.novelItem{padding:20px 0;border-top:1px solid #b6afa0}
+.novelItem a{color:inherit}.novelItem p{margin:.5em 0 0}
 </style></head><body>
 <header id="top"><div class="meta"><span>第33日　火曜日</span><span>◆</span><span>第32日の街から</span></div>
 <h1>ベルフォード通信</h1><div class="en">THE BELFORD CHRONICLE</div>
@@ -423,7 +426,11 @@ font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 <div class="rankIntro">全号の累計票数です。見出しを押すと記事が開きます。<br><button id="reloadVotes">再読み込み</button></div>
 <div id="rankings" aria-live="polite">集計を読み込んでいます…</div>
 </section>
-<section hidden id="novels" class="reading"><h2>小説一覧</h2><p>まだ公開された小説はありません。新聞の記事から生まれた小説を、元の記事と一緒にここに掲載します。</p></section>
+<section hidden id="novels" class="reading"><h2>小説一覧</h2><p>新聞の記事から生まれた小説です。題名を押すと本文が開きます。</p>
+<div class="novelList">
+<div class="novelItem"><h3><a href="D028-picture.html">怪盗は手をつながない</a></h3><p>元の記事　<a class="novelSource" href="#D028-picture">第28日号　母娘が「雨の橋」の展示室を確認　絵には触れず</a></p></div>
+<div class="novelItem"><h3><a href="D024-saucer.html">まちがいは三つ</a></h3><p>元の記事　<a class="novelSource" href="#D024-saucer">第24日号　母の受け皿に偽の予告状　リネット、添削を受けられず</a></p></div>
+</div></section>
 <section id="daily" hidden aria-label="一日の動き">
 <div class="chron">
 <div class="chron-top"><div><small>ベルフォード　／　日別記録</small><h2>一日の動き</h2></div><span class="scope">一般版・掲載分</span></div>
@@ -580,6 +587,11 @@ function returnToStory_1(){
 }
 window.addEventListener('hashchange',returnToStory_1);
 returnToStory_1();
+for(const link of document.querySelectorAll('.novelSource')){
+  link.addEventListener('click',()=>{
+    if(location.hash===link.hash) history.replaceState(null,'',location.pathname+location.search);
+  });
+}
 for(const bar of document.querySelectorAll('.tools')){
   const stories=[...bar.parentElement.querySelectorAll('article details')];
   const expand=bar.querySelector('.expand'), collapse=bar.querySelector('.collapse');
