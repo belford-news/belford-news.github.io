@@ -86,6 +86,7 @@ font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 <nav aria-label="紙面">
 <button aria-controls="news" aria-pressed="true">最新号</button>
 <button aria-controls="city" aria-pressed="false">市民版</button>
+<button aria-controls="daily" aria-pressed="false">一日の動き</button>
 <button aria-controls="archive" aria-pressed="false">バックナンバー</button>
 <button aria-controls="popular" aria-pressed="false">人気記事</button>
 <button aria-controls="novels" aria-pressed="false">小説一覧</button>
@@ -423,6 +424,119 @@ font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 <div id="rankings" aria-live="polite">集計を読み込んでいます…</div>
 </section>
 <section hidden id="novels" class="reading"><h2>小説一覧</h2><p>まだ公開された小説はありません。新聞の記事から生まれた小説を、元の記事と一緒にここに掲載します。</p></section>
+<section id="daily" hidden aria-label="一日の動き">
+<div class="chron">
+<div class="chron-top"><div><small>ベルフォード　／　日別記録</small><h2>一日の動き</h2></div><span class="scope">一般版・掲載分</span></div>
+<p class="explain">出来事があった日でまとめています。一般版の結末を含みます。時間帯は目安で、前後が不明な記録は末尾にまとめています。</p>
+<div class="switch"><button id="logPrev">← 前日</button><select id="logDay" aria-label="作中の日付"></select><button id="logNext">翌日 →</button></div>
+<div class="lookup"><input id="logSearch" type="search" aria-label="人物・場所・出来事を検索" placeholder="人物・場所・出来事を検索"><label><input id="logAll" type="checkbox">全日を検索</label></div>
+<div class="chips" id="logActors"></div>
+<div id="logCount" role="status"></div><div id="logRows"></div>
+</div>
+</section>
+<style>
+.chron{max-width:820px;margin:1.4em auto 4em;color:#172f30;text-align:left}
+.chron-top,.switch,.lookup,.chips,.loglinks{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.chron-top,.switch{justify-content:space-between}
+.chron h2,.chron h3,.chron p{margin:0;line-height:1.7}
+.chron h2{font-size:clamp(25px,4vw,36px);letter-spacing:.07em}
+.chron small,.scope,.switch,.lookup,.chips,.loglinks,#logCount,.logtime{font:600 14px/1.6 system-ui,sans-serif}
+.chron small,.logtime,.loglinks a{color:#91432d}
+.scope{background:#1f4543;color:#fff9ee;padding:.3em .85em}
+.chron .explain{font-size:14px;margin:.55rem 0 1rem}
+.switch{border-block:1px solid #9a927f;padding:.55rem 0}
+.chron input,.chron select,.chron button{font:inherit;color:inherit;min-height:40px}
+.chron select,.lookup input[type=search]{background:#fffdf7;border:1px solid #b8af99;padding:6px 10px;border-radius:4px;min-width:0}
+.chron select{max-width:49%;font-size:16px}
+.chron button{border:1px solid transparent;padding:5px 8px;background:none;cursor:pointer}
+.chron button:disabled{opacity:.4;cursor:default}
+.lookup{margin-top:.85rem;gap:1em}
+.lookup input[type=search]{flex:1;width:50%;font-weight:400;font-size:16px}
+.lookup label{display:flex;align-items:center;gap:4px}
+.chips{margin:.7em 0;gap:5px}
+.chips button{border-color:#b8af99;border-radius:30px;font-size:13px;padding:4px 12px;min-height:34px}
+.chips button[aria-pressed=true],.chron button:enabled:hover{background:#1f4543;color:white}
+#logCount{padding:8px 0;color:#5b6156}
+.chron h3{font-size:18px;border-block:3px double #244946;padding:6px 0}
+.logrow{display:grid;grid-template-columns:6.8em 1fr;border-bottom:1px solid #d4cbb8;padding:1em 0}
+.logtime{padding:.22em 0;font-variant-numeric:tabular-nums}
+.logbody{border-left:1px solid #c7bda5;padding-left:1.1em;min-width:0;overflow-wrap:anywhere}
+.logbody strong{font-size:1.1em}.logbody p{margin:.25em 0}
+.loglinks{margin-top:.55em;gap:1.1em}.loglinks a{text-underline-offset:4px}
+.loglinks .fiction{color:#17534e}
+@media(max-width:800px){header nav[aria-label="紙面"]{display:grid;grid-template-columns:repeat(3,1fr);gap:0}header nav[aria-label="紙面"] button{font-size:14px;padding:9px 0}}
+@media(max-width:540px){.logrow{grid-template-columns:4.7em 1fr}.logtime{font-size:12px}.logbody{padding-left:.75em}.chron .switch button{padding-inline:0}.chron select{font-size:14px}.scope{font-size:12px}}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const logs={"1":[["10:00","リィーア","神殿・朝市・救助の三報を受け、対応を分担する。","D002-calls",false],["午後","エルナ・ヴィオラ","顔料の見本を十倍で買うという申し出をエルナが断り、捜査局へ相談する。","D002-blue",false],["16:00","〈道草〉","地下１階で帰りの目印がまた欠ける。仮札を付けて糊の違いを試す。","D002-arrows",false],["-","エルナたち","門を外から描き直し、別の旅人が案内だけでパン屋に着く。","D002-gate",false]],"2":[["朝","〈道草〉","青い試験片のうち、魚の膠を使った方だけが削れていた。","D003-glue",false],["-","ベル","友人の曲がった留め具を見て、三つの異能をすべて残す。","D003-rabbit",false],["-","テッサ","一つの荷札番号に二つの受領印を見つけ、支部が運送側に照会する。","D003-tags",false]],"3":[["10:15","リィーア・ティナ","姉妹で剣の形のパンを焼く。細い柄まで折れずに焼き上がる。","D004-oven",false],["-","観測班・伝令班","地下５階の温風を調べ、帰りの分岐で原票を引き継ぐ。","D004-air",false],["-","匿名通報の採決","四対三で七日間の試行が決まる。","D004-ballot",false]],"4":[["夕方","トビア","〈帰り灯〉の食堂に案内図の予約票を置く。","D005-map",false],["-","コレット","二枚の地図の目撃情報が同じ一件に行き着く。","D005-copies",false],["-","ガス","弓の稽古の最後の一本で的の中心を射る。","D005-last",false]],"5":[["11:00過ぎ","テッサ・リィーア","「戻り箱七」の記載を受け、支部長が箱の巡回先を照会する。","D006-crate",false],["16:30","トビア","食堂で案内図二枚分の申し込みを確認する。","D006-booking",false],["-","採取組","背板と空籠を分けて渡り場から持ち帰る。","D006-crossing",false]],"6":[["夕方","ベルフォード朝報","荷運び二組からの問い合わせを受け、渡り場の通行条件を訂正札に出す。","D007-cart",false],["夕方","ダリア","見舞金の天引き続行を提案し、班長から明細を求められる。","D007-deduction",false],["-","リィーア・エイル","足運びを確認する。踏み込むと両足がそろってしまう。","D007-steps",false]],"7":[["午後","ミナ","匿名図の情報源を尋ねるが、名前の提供を断られる。","D008-source",false],["夕方","トビア","予約が四枚に達し、受取人を確認してから発注することにする。","D008-four",false],["-","小売店の担当者","青い顔料を一袋しか受け取っていないと証言する。","D008-bag",false]],"8":[["17:00","〈端数組〉の若手","見舞金の行き先を尋ね、班の分配が保留になる。","D009-fund",false],["夕方","イダ","荷主が現れず、保管料の仲裁を延期して使者を出す。","D009-absent",false],["17:20","〈道草〉","重複予約を除いて三枚に戻す。別の新人からの申し込みで四枚に届く。","D009-order",false]],"9":[["09:30","ロゼ","朝市で形の悪い梨の値段と売れ方を調べる。","D010-pear",false],["午後","ベル・ヘルミ","使用中の留め具を外さず、曲がった予備を修理の見本に貸す。","D010-parts",false],["-","トビア","印刷所から案内図五枚を受け取り、三枚を引き渡す。","D010-sales",false]],"10":[["午後","荷主・店","保管料は最初の一晩を荷主が、残りを店が負担することで決着する。","D011-night",false],["-","救難班","足場の破損が確認され、別の道で負傷者を搬送する。","D011-rescue",false],["-","カティア・リィーア","カティアが支部長の仕事を代わり、リィーアが非番を取る。","D011-rest",false],["-","ガス","最初に放った矢を的に当てる。","D011-first",false]],"11":[["放課後","トビア","最後の予約者に案内図を渡し、四枚分の代金がそろう。","D012-profit",false],["-","見舞金の受取人","回復した後には受け取っていないと答える。","D012-denial",false],["-","匿名情報の受付","七日間の試行を終え、寄せられた十八件を照合する。","D012-trial",false],["-","ベル・整備工","留め具の修理は可能だが、夜には頼めないと分かる。","D012-repair",false]],"12":[["朝","運搬組","殻虫から二枚の宛名を取り返す。包みの対応が分からず配達を中断する。","D013-parcels",false],["-","トビア","案内図の最後の一枚を売らずに見本にする。","D013-sample",false],["-","オルネラ・ブリナ","貸出係と借り手に分かれ、入坑前に図を交換できるか試す。","D013-replace",false]],"13":[["休み時間","リネット・イリス","偽の表紙で口論になり、絵に隠れたリネットの異能がイリスに知られる。","D014-cover",false],["-","荷主","封ひもの結び方を照合し、二包の宛先を確かめる。","D014-cord",false],["-","レティシア","探偵事務所に演劇用の小道具箱の捜索が持ち込まれる。","D014-box",false],["-","〈継ぎ縄〉の二人","登録せず地下へ入り、近道の利用を諦める。","D014-shortcut",false]],"14":[["09:00","レティシア","宛先の本人から、消えた手紙の捜索を頼まれる。","D015-letter",false],["10:00","ロザ","取り消し済みの紹介について、買い手から残金を受け取る。","D015-fee",false],["-","ミモザ・ソナ","両親と帆を試すミモザが二体に分かれる。ソナがその姿を目撃する。","D015-sail",false],["-","チル","枕を冷やす力が水差しまで及び、薄氷が張る。","D015-ice",false]],"15":[["11:00","〈指名帳〉の元登録者","買い手からの依頼で、自分の情報が無断で使われたと知る。","D016-buyer",false],["-","登録探索組","地下２階で葉の小道の反応の変化を確認する。","D016-leaves",false],["-","〈端数組〉の若手・班長","分配金の控除を巡り、原簿を直接確認する。","D016-books",false]],"16":[["朝","レティシア・依頼人","手紙の調査状況を聞いた依頼人が、自分で捜査局に相談すると決める。","D017-privacy",false],["14:00","リィーア・エイル","退場口へ進んだ自動盾を無人の回廊へ誘導し、術師が停止させる。","D017-shield",false],["夕方","ルッツ","〈帰り灯〉で手袋を失ったときの襲撃について初めて話す。","D017-lost",false]],"17":[["-","傘の持ち主","姉の傘から七つ目の星が消えていることに気づく。","D018-stars",false],["-","学院の術師","自動盾の反応範囲に退場口が含まれていたと突き止める。","D018-range",false],["-","ラタ・ソナ","再戦の話を切り離し、ラタが返却用の左手袋をソナに託す。","D018-glove",false]],"18":[["13:45","ソナ・ルッツ","ソナが左手袋を遺失物として預け、後にルッツが受け取る。","D019-return",false],["-","レティシア・依頼人","傘の七つ目の星を捜して修理店へ行く。","D019-hem",false],["-","高等学院","非常停止後も自動盾が動いた原因を調べる。","D019-power",false]],"19":[["午前","高等学院","無人区画で自動盾の二系統の遮断点検に合格する。","D020-cutoff",false],["09:00過ぎ","ドーラ・レティシア","楽器を取り戻したいと相談する。午後にはネッサの窓口にも向かう。","D020-instrument",false],["-","傘の修理店","傘の縁に灯りを当て、七つ目の星を縫い代に見つける。","D020-star",false]],"20":[["朝","エルナ","橋への道を尋ねた旅人に街案内を渡し、旅人が迷わず橋に着く。","D021-bridge",false],["朝","エイル","掃除の後、歩数の印を頼りに三回続けて止まる。","D021-stop",false],["-","ネッサ","店の下見でドーラの楽器を見つけられず、持ち出しには至らない。","D021-shop",false]],"21":[["10:45","テッサ","青い顔料の二袋目が返品と取り違えられたと分かり、照合を終える。","D022-refund",false],["12:30","登録探索組","常灯石を回収すると、葉の反応が以前の向きに戻る。","D022-stone",false],["-","ドーラ・レティシア","店の控えを確認し、楽器の買い戻し期限を延ばす。","D022-pledge",false],["-","学院の術師","方位環の台座のずれを突き止める。","D022-base",false]],"22":[["朝","探索組","別の組でも葉の向きが元に戻ったことを確認し、案内が復旧する。","D023-leaf",false],["午後","学院の術師・助手","自動盾の台座を据え直し、反応線を元の位置に戻す。","D023-alignment",false],["14:31","チル・エイル・ティナ","足音を巡る口論で洗濯物と水桶が凍る。ティナが割れた桶を直す。","D023-frost",false],["-","ネッサ","夜の荷の付き添いについて相談を受ける。","D023-escort",false]],"23":[["午前","レティシア・食堂の女将","看板に増えた魚について女将が探偵事務所に相談する。","D024-fish",false],["-","チル・エイル","木陰を昼寝と稽古で時間を分けて使うことにする。","D024-shade",false],["-","リネット・レティシア","受け皿に偽の予告状を忍ばせたリネットが母に叱られる。","D024-saucer",false]],"24":[["09:00","〈継ぎ縄〉の二人","無登録で地下に入る。荷物を持ち帰れる道が見つからず引き返す。","D025-route",false],["10:00","レティシア","食堂の看板を調べる。魚は三匹のまま。","D025-paint",false],["午後","レティシア・リネット","盗みを見送り、次の候補に雨の橋を描いた絵を選ぶ。","D025-canvas",false]],"25":[["午前","高等学院","アガタの測定表を回覧し、演習再開の条件を決める。","D026-safety",false],["-","レティシア・モーラ","食堂の看板に四匹目の魚を確認する。","D026-fourth",false],["-","ロザ","紹介の取り消しを説明するが、代役を求められ返事を持ち越す。","D026-substitute",false]],"26":[["11:00","マルタ","〈帰り灯〉の食堂で、荷を持って戻れる道を聞く。","D027-missed",false],["11:30","採取組","地下１階の道が広がったと報告する。マルタはすでに席を立っていた。","D027-wide",false],["-","グレタ","装備受取簿にダリアの承認印を見つける。支払い元の欄は空白。","D027-seal",false]],"27":[["09:30","高等学院・アガタ","自動盾を無人で試験する。主系と予備系で計六回とも停止する。","D028-six",false],["09:35","〈継ぎ縄〉の二人","水飲み場の奥で水音に気づき、踏み込む前に引き返す。","D028-sound",false],["15:10","レティシア・リネット","美術商の会で「雨の橋」の展示室を下見する。人目を避けて出る道は見つからない。","D028-picture",true],["-","ロゼ・果物売り","梨二つの品質を入れ替え、店員に諭され元に戻す。次の市で味見を出す約束を取り付ける。","D028-taste",false]],"28":[["午前","高等学院","32日から六人で演習を再開する予定を決める。","D029-academy",false],["午前","〈継ぎ縄〉の二人","無登録の入坑をやめ、荷役の仕事に就く。","D029-work",false],["08:30","〈帰り灯〉","地下１階の案内板を差し替える。","D029-board",false],["午後","グレタ・ダリア","修繕の承認印を巡り、ダリアは指示を出したことを否定する。","D029-stamp",false],["17:45","ヴァネ・ドーラ","演奏中のドーラの銭箱からヴァネが銀貨と銅貨を抜く。","D029-box",false]],"29":[["08:00過ぎ","サビナ","父と試作の箱からばねを抜き、開け閉めを試す。","D030-box",false],["12:15","ユノ・ネム","中庭で石並べの勝負を始める。","D030-stones",false],["15:00","ティナ・マリエ","二輪目の布の花を作り始める。","D030-flower",false]],"30":[["朝市","ヴィオラ","市場で注文主に正規の青の色見本を示す。","D031-blue",false],["09:00","探偵事務所の母娘","受付で赤い片耳飾りの相談を受ける。","D031-earring",false],["13:30","ピア","劇団の稽古場で低い台から下り、着地の音を聞き比べる。","D031-landing",false]],"31":[["16:00","ドーラ","楽器の代金に少し足りない袋を持って古道具屋に行く。","D032-closing",false],["-","カナリア","黒板の「お父さん」の下に帰宅の挨拶を書く。","D032-chalk",false],["-","ティナ・マリエ","礼拝後、離れた席から布の花が二輪に見えるか確かめる。","D032-flowers",false]],"32":[["午前","藍秤商会","納品した青について、買い手から使用に支障はないとの返事が届く。","D033-blue",false],["午後","ダリア","若手一人に限って凍結分の先払いを認める。現金の受け渡しは未確認。","D033-share",false],["16:15","ドーラ・マルセラ","楽器の分割払いで合意する。引き渡しは完済後。","D033-instrument",false],["-","高等学院","自動盾の予備系で停止を確認できず、六人の演習を見送る。","D033-shield",false]]}, author=false;
+const el=id=>document.getElementById(id);
+const pick=el('logDay'),search=el('logSearch'),all=el('logAll'),box=el('logRows'),chips=el('logActors');
+const days=Object.keys(logs).map(Number).sort((a,b)=>b-a);
+const dayName=d=>d+'日目（'+'日月火水木金土'[(d+4)%7]+'）';
+const node=(tag,t,c)=>{const x=document.createElement(tag);x.textContent=t;if(c)x.className=c;return x};
+for(const d of days)pick.add(new Option(dayName(d),d));
+function display(){
+ const day=Number(pick.value),q=search.value.trim().toLowerCase();
+ el('logPrev').disabled=all.checked||day===days.at(-1);
+ el('logNext').disabled=all.checked||day===days[0];
+ pick.disabled=all.checked;box.replaceChildren();chips.replaceChildren();
+ const actors=new Set(logs[day].flatMap(r=>r[1].split('・')));
+ if(!all.checked)for(const actor of actors){
+   const b=node('button',actor);b.setAttribute('aria-pressed',String(actor===q));
+   b.onclick=()=>{search.value=q===actor?'':actor;display()};chips.append(b);
+ }
+ let total=0;
+ for(const d of all.checked?days:[day]){
+   const list=logs[d].filter(r=>[r[1],r[2]].join(' ').toLowerCase().includes(q));
+   if(!list.length)continue;
+   box.append(node('h3',dayName(d)+(author?'':'　／　第'+(d+1)+'日号')));
+   total+=list.length;
+   for(const [time,who,what,id,book,src] of list){
+     const row=node('div','','logrow'),body=node('div','','logbody'),links=node('div','','loglinks');
+     row.append(node('div',time==='-'?'時刻不明':time,'logtime'),body);
+     body.append(node('strong',who),node('p',what));
+     const link=(text,url,cls)=>{const a=node('a',text,cls);a.href=url;links.append(a);return a};
+     if(id)link('記事を読む →',author?'https://belford-news.github.io/#log-'+id:'#log-'+id);
+     if(book)link('小説を読む →',(author?'https://belford-news.github.io/':'')+id+'.html','fiction');
+     if(src)link('行動ログ ↗',src).target='_blank';
+     if(links.childElementCount)body.append(links);
+     box.append(row);
+   }
+ }
+ el('logCount').textContent=(all.checked?'全日':dayName(day))+'　'+total+'件'+(total?'':'　検索条件を変えてください');
+}
+function jump(){
+ const match=location.hash.match(/^#day-(\d+)$/);
+ if(match&&logs[match[1]]){
+   pick.value=match[1];all.checked=false;search.value='';
+   if(!author)document.querySelector('nav [aria-controls="daily"]').click();
+   display();window.scrollTo(0,0);return;
+ }
+ if(author)return;
+ const id=location.hash.match(/^#log-(D(\d+)-[a-z0-9-]+)$/);
+ if(!id)return;
+ const a=document.querySelector('article[data-id="'+id[1]+'"]');
+ if(!a)return;
+ const archive=a.closest('[data-day]');
+ if(archive)el('issuePicker').value=archive.dataset.day;
+ document.querySelector('nav [aria-controls="'+(archive?'archive':'news')+'"]').click();
+ a.querySelector('details').open=true;a.scrollIntoView({block:'start'});
+}
+function move(){location.hash='day-'+pick.value;display()}
+el('logPrev').onclick=()=>{pick.selectedIndex++;move()};
+el('logNext').onclick=()=>{pick.selectedIndex--;move()};
+pick.onchange=move;search.oninput=display;all.onchange=display;
+if(!author){
+ const tab=document.querySelector('nav [aria-controls="daily"]');
+ tab.addEventListener('click',()=>{if(location.hash!=='#day-'+pick.value)history.replaceState(null,'','#day-'+pick.value)});
+ for(const t of document.querySelectorAll('nav button'))if(t!==tab)t.addEventListener('click',()=>{
+   if(location.hash.startsWith('#day-'))history.replaceState(null,'',location.pathname+location.search);
+ });
+}
+window.addEventListener('hashchange',jump);display();jump();
+});
+</script>
 </main>
 <footer><span>ベルフォード通信　｜　第33日</span><a href="#top">紙面の先頭へ ↑</a></footer>
 <script>
