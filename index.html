@@ -83,6 +83,66 @@ font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 
 .novelItem{padding:20px 0;border-top:1px solid #b6afa0}
 .novelItem a{color:inherit}.novelItem p{margin:.5em 0 0}
+/* Reader edition */
+[hidden]{display:none!important}
+header nav[aria-label="紙面"]{display:grid;grid-template-columns:repeat(8,1fr);gap:0}
+body header nav[aria-label="紙面"] button{white-space:nowrap;font-size:14px;padding:12px 0}
+nav button[aria-pressed=true]{background:#eee6d5}
+.welcome{margin:14px auto;max-width:850px;text-align:center}
+.welcome summary{margin:auto;border:0;font-size:13px}
+.welcome p{text-align:left}
+#news,#archive{max-width:1040px;margin:17px auto 44px}
+#archive>label{display:block;text-align:center}
+#archive [data-day]>h2{display:none}
+.pager,.byline,.related,.cast,.note,.cards,.entry small,.voteGuide,.cityJump,.welcome a{
+font:600 14px/1.65 system-ui,sans-serif}
+.pager,.byline,.related,.cast{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pager{justify-content:space-between;border-block:1px solid #b5a682;padding:6px 0;margin:16px 0}
+.pager a,.pager span{padding:7px 4px}
+.pager span,.voteGuide,.note,.cards small,.entry small{color:#546461}
+.pager a,.byline a,.related a,.cityJump,.welcome a{color:#93402b;text-underline-offset:4px}
+.note{font-weight:400;margin:12px 0}
+.columns,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+.columns article:first-child,.columns article:last-child:nth-child(even){grid-column:1/-1}
+.columns article:first-child{border-top:4px double #1f4543}
+.columns article:first-child h3,#news article:first-of-type h3{font-size:clamp(24px,3vw,34px);line-height:1.5}
+.columns article:first-child>p{font-size:18px}
+.columns article h3{line-height:1.55;text-wrap:pretty}
+.columns article{padding:20px 0 25px}
+.columns details p{max-width:48em}
+.columns article.spotlight{background:#f2e8d3;box-shadow:0 0 0 9px #f2e8d3,inset 0 3px #94442e}
+.stamp{background:#97452d;color:#fff;padding:2px 10px;letter-spacing:.1em}
+.solved{background:#225653}
+.byline{margin-bottom:12px;font-size:12px}
+.permalink{margin-left:auto;padding:4px}
+.cast,.related{margin-top:14px;gap:8px 16px}
+.cast{padding-top:10px;border-top:1px dotted #bdae91}
+.cast a{text-decoration:none;color:#16534e}
+.cast span{margin-left:8px;color:#485956;font-weight:400;font-size:13px}
+.cast a:hover,.cards a:hover strong{text-decoration:underline}
+.voteGuide{font-size:12px;font-weight:400;margin-top:6px}
+#people,#cases{max-width:900px;margin:25px auto 60px}
+#people h2,#cases h2{text-align:center}
+#people h3,#cases h3{font-size:25px;margin-bottom:0}
+.related input{background:#fffcf4;border:1px solid #a99776;padding:12px;color:inherit;flex:1;font-size:16px;min-width:200px}
+.related a.selected{background:#214a45;color:white;padding:6px 10px;text-decoration:none}
+.cards{margin-top:24px;gap:14px}
+.cards a{padding:16px 20px;background:#fffaf0;border:1px solid #d5c9b2;text-decoration:none}
+.cards strong,.entry>a:first-of-type{display:block;font:700 21px/1.55 "Yu Mincho",serif;margin:5px 0;text-underline-offset:4px}
+.cards small,.entry small{color:#90442d;font-size:13px}
+.entry{margin:15px 0;padding:15px 0 0;border-top:1px solid #bcad90}
+@media(max-width:960px){
+header nav[aria-label="紙面"]{grid-template-columns:repeat(4,1fr)}
+body header nav[aria-label="紙面"] button{font-size:clamp(11px,3.15vw,14px);padding:10px 0}
+}
+@media(max-width:760px){
+.columns,.cards{display:block}.cards a{display:block;margin-bottom:12px}
+.pager,.meta{font-size:12px;letter-spacing:0;gap:3px}
+.pager strong{font-size:clamp(11px,3vw,13px)}
+.pager a,.pager span{padding:7px 0}
+.columns article:first-child>p{font-size:16px}
+#people input,#cases input{width:100%}
+}
 </style></head><body>
 <header id="top"><div class="meta"><span>第33日　火曜日</span><span>◆</span><span>第32日の街から</span></div>
 <h1>ベルフォード通信</h1><div class="en">THE BELFORD CHRONICLE</div>
@@ -93,9 +153,15 @@ font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 <button aria-controls="archive" aria-pressed="false">バックナンバー</button>
 <button aria-controls="popular" aria-pressed="false">人気記事</button>
 <button aria-controls="novels" aria-pressed="false">小説一覧</button>
+<button aria-controls="people" aria-pressed="false">人物図鑑</button>
+<button aria-controls="cases" aria-pressed="false">事件簿</button>
 </nav></header>
 
 <main>
+<details class="welcome"><summary>初めての方へ　｜　ベルフォード通信の読み方</summary>
+<p>魔法と異能が息づく都市、ベルフォード。捜査官や学生、冒険者、裏社会の住人たちの一日を、翌朝の新聞でお届けします。</p>
+<p>一般版には街の人も知らない真相が、市民版には住人が朝に読める情報が載ります。気になる人物や事件は、記事の下からその号までさかのぼれます。</p>
+<a href="#issue-1">創刊号で街を知る →</a>　<a href="#novels">短編から読む →</a></details>
 <section id="news" class="reading" aria-label="最新号">
 <div class="tools"><span>全4記事</span><button class="expand">すべて展開</button><button class="collapse" disabled>すべて折りたたむ</button></div>
 <article data-id="D033-shield"><h3>学院、六人の演習再開を見送り　自動盾の予備系を再点検へ</h3><p>高等学院は32日、六人が参加する予定だった演習を見送った。開始前の点検で、訓練用の自動盾を予備系から停止できるか確認できなかった。</p><details><summary>続きを読む</summary><p>自動盾は突進する標的の進路を塞ぐ訓練器具。以前の演習では、退場する人にも反応して隣の通路まで移動し、遮断操作が効かなかった。学院は参加者を六人に絞り、毎回、主系と予備系の両方で停止を確認することを再開の条件とした。32日午後二時に主系は停止したが、十分後の予備系の点検では停止を確認できなかった。盾を使った実技は行われず、原因は分かっていない。</p></details></article>
@@ -471,7 +537,7 @@ font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 .logbody strong{font-size:1.1em}.logbody p{margin:.25em 0}
 .loglinks{margin-top:.55em;gap:1.1em}.loglinks a{text-underline-offset:4px}
 .loglinks .fiction{color:#17534e}
-@media(max-width:800px){header nav[aria-label="紙面"]{display:grid;grid-template-columns:repeat(3,1fr);gap:0}header nav[aria-label="紙面"] button{font-size:14px;padding:9px 0}}
+@media(max-width:800px){header nav[aria-label="紙面"] button{font-size:14px;padding:9px 0}}
 @media(max-width:540px){.logrow{grid-template-columns:4.7em 1fr}.logtime{font-size:12px}.logbody{padding-left:.75em}.chron .switch button{padding-inline:0}.chron select{font-size:14px}.scope{font-size:12px}}
 </style>
 <script>
@@ -513,85 +579,256 @@ function display(){
  }
  el('logCount').textContent=(all.checked?'全日':dayName(day))+'　'+total+'件'+(total?'':'　検索条件を変えてください');
 }
-function jump(){
- const match=location.hash.match(/^#day-(\d+)$/);
- if(match&&logs[match[1]]){
-   pick.value=match[1];all.checked=false;search.value='';
-   if(!author)document.querySelector('nav [aria-controls="daily"]').click();
-   display();window.scrollTo(0,0);return;
- }
- if(author)return;
- const id=location.hash.match(/^#log-(D(\d+)-[a-z0-9-]+)$/);
- if(!id)return;
- const a=document.querySelector('article[data-id="'+id[1]+'"]');
- if(!a)return;
- const archive=a.closest('[data-day]');
- if(archive)el('issuePicker').value=archive.dataset.day;
- document.querySelector('nav [aria-controls="'+(archive?'archive':'news')+'"]').click();
- a.querySelector('details').open=true;a.scrollIntoView({block:'start'});
-}
-function move(){location.hash='day-'+pick.value;display()}
+function move(){location.hash='day-'+pick.value}
 el('logPrev').onclick=()=>{pick.selectedIndex++;move()};
 el('logNext').onclick=()=>{pick.selectedIndex--;move()};
 pick.onchange=move;search.oninput=display;all.onchange=display;
-if(!author){
- const tab=document.querySelector('nav [aria-controls="daily"]');
- tab.addEventListener('click',()=>{if(location.hash!=='#day-'+pick.value)history.replaceState(null,'','#day-'+pick.value)});
- for(const t of document.querySelectorAll('nav button'))if(t!==tab)t.addEventListener('click',()=>{
-   if(location.hash.startsWith('#day-'))history.replaceState(null,'',location.pathname+location.search);
- });
-}
-window.addEventListener('hashchange',jump);display();jump();
+window.addEventListener('readerDay',e=>{
+ pick.value=String(e.detail);all.checked=false;search.value='';display();
+});
+display();
 });
 </script>
-</main>
-<footer><span>ベルフォード通信　｜　第33日</span><a href="#top">紙面の先頭へ ↑</a></footer>
+<section id="people" hidden></section>
+<section id="cases" hidden></section></main>
+<footer><span>ベルフォード通信　｜　第33日</span><a href="#top" id="toTop">紙面の先頭へ ↑</a></footer>
 <script>
-const tabs=document.querySelectorAll('nav button');
-const label=document.querySelector('.meta span');
-const caption=document.querySelector('.meta span:last-child');
-const footer=document.querySelector('footer span');
-for(const tab of tabs){
-  tab.onclick=()=>{
-    for(const other of tabs){
-      const active=other===tab;
-      other.setAttribute('aria-pressed',String(active));
-      document.getElementById(other.getAttribute('aria-controls')).hidden=!active;
-    }
-    const id=tab.getAttribute('aria-controls');
-    const day=id==='archive'?Number(picker.value):['news','city'].includes(id)?33:null;
-    for(const issue of document.querySelectorAll('[data-day]')) issue.hidden=Number(issue.dataset.day)!==day;
-    const weekday='日月火水木金土'[(day+4)%7];
-    label.textContent=day?'第'+day+'日　'+weekday+'曜日':'ベルフォード通信';
-    caption.textContent=id==='city'?'午前6時30分発行':day===1?'創刊号（復刻版）':day?'第'+(day-1)+'日の街から':tab.textContent;
-    document.title=footer.textContent='ベルフォード通信　｜　'+(day?'第'+day+'日　':'')+tab.textContent;
+// Every entry point uses the same route, including links from older short stories.
+const reader = {"cast":{"リィーア":"ベルフォードの捜査局支部長","ティナ":"リィーアの妹。姉と剣の形のパンを焼く","エイル":"リィーアに稽古を頼む","テッサ":"捜査局で荷札と受領記録を追う","ナディ":"売上の控えと帳簿を照合する","カティア":"支部長の非番を支える代役","ダリア":"〈端数組〉で見舞金の控除を提案","グレタ":"古参班の装備受取簿を調べる","エルナ":"市場で同じ青の顔料を探す","ヴィオラ":"エルナの色見本に十倍の値をつける","トビア":"〈道草〉の案内図の予約を担当","ガス":"〈道草〉の一員。弓を使う","デルマ":"渡り場で運べる荷の幅を調べる","ロッカ":"地下の帰り道の目印を調べる","ベル":"三つの異能の使い分けに悩む","ヘルミ":"ベルの留め具の修理に関わる","コレット":"匿名で集まった地図を照合する","オルネラ":"匿名情報の扱いを検討するギルド長","ブリナ":"案内図の交換訓練で借り手を務める","ルチア":"朝報の訂正に関わる記者","ミナ":"〈夕刊屋〉で匿名の地図の出所を探る","イダ":"保管料をめぐる仲裁に立ち会う","ロゼ":"朝市で梨の形と売れ方を調べる","レティシア":"街で探偵事務所を営む","リネット":"偽の表紙をめぐってイリスと口論","イリス":"休み時間にリネットと口論する","ロザ":"〈指名帳〉で紹介の代金を受け取る","ネッサ":"〈宵待ち窓口〉で依頼に応じる","ミモザ":"両親と小舟の帆を試す","ソナ":"小舟の帆を試す一家を見かける","チル":"枕を冷やして眠ろうとする","ルッツ":"なくした手袋について相談する","ラタ":"左手袋を本人に会わずに返そうとする","ドーラ":"古道具屋にある楽器を取り戻したい","マルセラ":"古道具店で楽器の買い戻しに応じる","モーラ":"食堂の看板をレティシアと調べる","アガタ":"学院で自動盾の測定表をまとめる","マルタ":"荷を持って戻れる道を尋ねる","ヴァネ":"市場でドーラの演奏中に銭箱に手を伸ばす","サビナ":"父と工房で箱の仕組みを試す","ユノ":"中庭でネムと石を並べて競う","ネム":"中庭でユノと石を並べて競う","マリエ":"ティナと布の花を作る","ピア":"劇団で着地の音を消す練習をする","カナリア":"黒板で家族への言葉を練習する","〈道草〉":"迷宮の帰り道に目印を残す一行","〈帰り灯〉":"地下へ向かう人々が情報を交わすギルド","〈端数組〉":"班ごとに稼ぎを分け、見舞金を集める組織","〈継ぎ縄〉":"地下の近道を探る二人が所属する組","〈指名帳〉":"人を紹介して代金を受け取る組織","〈宵待ち窓口〉":"街の依頼を受け付ける窓口","〈夕刊屋〉":"街や地下の情報を集める","〈丸卓〉":"街のもめごとを仲裁する","〈昨日の宝箱〉":"マルセラの古道具店","〈三つ麦〉":"旅人が目指すパン屋","藍秤商会":"青い顔料を商う","高等学院":"自動盾を使った演習を行う学校","捜査局":"街で起きた事件を調べる機関"},"cases":{"shield":"自動盾と演習の安全","share":"〈端数組〉の見舞金と分配","instrument":"ドーラの楽器","saucer":"母娘と予告状","fish":"食堂の看板の魚","blue":"青い顔料の行方","tags":"重なる受領印","sample":"注文された青","box":"ドーラの銭箱","letter":"消えた私信","props":"劇団の小道具箱","star":"傘の七つ目の星","glove":"左手袋の返却","map":"〈道草〉の案内図","arrow":"地下の帰りの矢印","leaf":"地下二階の葉の道しるべ","pass":"地下の通路と案内板","route":"〈継ぎ縄〉の入坑","fund":"紹介の取り消しと代金","escort":"夜の荷の付き添い","parcels":"宛名の外れた二つの包み","charge":"荷物の保管料","buckle":"ベルの留め具","cross":"渡り場と荷運び","trial":"匿名情報の試行","roses":"ロゼと朝市の梨","flowers":"神殿の布の花","archer":"ガスの弓の稽古","training":"エイルの足運び","gate":"旅人のための街案内","ice":"チルとエイルの過ごし方","earring":"赤い片耳飾り"},"links":{"D001-city":[[],"",""],"D001-desk":[["捜査局"],"",""],"D001-reset":[[],"",""],"D002-blue":[["エルナ","ヴィオラ","捜査局"],"blue","継続中"],"D002-arrows":[["ロッカ","〈道草〉"],"arrow","継続中"],"D002-calls":[["リィーア","捜査局"],"",""],"D002-gate":[["エルナ","〈三つ麦〉"],"gate","継続中"],"D003-rabbit":[["ベル"],"buckle","継続中"],"D003-glue":[["ロッカ"],"arrow","継続中"],"D003-tags":[["テッサ","ナディ","捜査局"],"tags","継続中"],"D004-oven":[["リィーア","ティナ","エイル","〈三つ麦〉"],"",""],"D004-air":[[],"",""],"D004-ballot":[[],"trial","継続中"],"D005-map":[["トビア","ガス","〈道草〉","〈帰り灯〉"],"map","継続中"],"D005-copies":[["コレット"],"trial","継続中"],"D005-last":[["ガス","〈道草〉"],"archer","継続中"],"D006-crossing":[["デルマ"],"cross","継続中"],"D006-booking":[["トビア","〈道草〉"],"map","継続中"],"D006-crate":[["リィーア","テッサ","捜査局"],"blue","継続中"],"D007-cart":[["ルチア"],"cross","一区切り"],"D007-steps":[["リィーア","エイル"],"training","継続中"],"D007-deduction":[["ダリア","〈端数組〉"],"share","継続中"],"D008-bag":[["テッサ"],"blue","継続中"],"D008-source":[["ミナ","〈夕刊屋〉"],"trial","継続中"],"D008-four":[["トビア","〈道草〉"],"map","継続中"],"D009-fund":[["ダリア","〈端数組〉"],"share","継続中"],"D009-order":[["トビア","〈道草〉"],"map","継続中"],"D009-absent":[["イダ","〈丸卓〉"],"charge","継続中"],"D010-parts":[["ベル","ヘルミ"],"buckle","継続中"],"D010-sales":[["トビア","〈道草〉"],"map","継続中"],"D010-pear":[["ロゼ"],"roses","継続中"],"D011-rescue":[[],"",""],"D011-rest":[["リィーア","カティア","捜査局"],"",""],"D011-night":[[],"charge","解決"],"D011-first":[["ガス","〈道草〉"],"archer","一区切り"],"D012-denial":[["〈端数組〉"],"share","継続中"],"D012-trial":[["オルネラ"],"trial","一区切り"],"D012-profit":[["トビア"],"map","継続中"],"D012-repair":[["ベル"],"buckle","継続中"],"D013-parcels":[["〈帰り灯〉"],"parcels","継続中"],"D013-sample":[["トビア","〈道草〉"],"map","一区切り"],"D013-replace":[["オルネラ","ブリナ","〈帰り灯〉"],"",""],"D014-cover":[["リネット","イリス"],"",""],"D014-cord":[["〈帰り灯〉"],"parcels","解決"],"D014-box":[["レティシア"],"props","解決"],"D014-shortcut":[["〈継ぎ縄〉"],"route","継続中"],"D015-letter":[["レティシア","ネッサ","〈宵待ち窓口〉"],"letter","継続中"],"D015-sail":[["ミモザ","ソナ"],"",""],"D015-fee":[["ロザ","〈指名帳〉"],"fund","継続中"],"D015-ice":[["チル"],"",""],"D016-buyer":[["ロザ","〈指名帳〉"],"fund","継続中"],"D016-leaves":[[],"leaf","継続中"],"D016-books":[["〈端数組〉"],"share","継続中"],"D017-shield":[["リィーア","エイル","高等学院"],"shield","継続中"],"D017-privacy":[["レティシア","捜査局"],"letter","継続中"],"D017-lost":[["ルッツ","〈帰り灯〉","捜査局"],"glove","継続中"],"D018-stars":[["レティシア","リネット"],"star","継続中"],"D018-range":[[],"shield","継続中"],"D018-glove":[["ソナ","ラタ"],"glove","継続中"],"D019-hem":[["レティシア"],"star","継続中"],"D019-power":[["高等学院"],"shield","継続中"],"D019-return":[["ソナ","ルッツ","ラタ","〈帰り灯〉"],"glove","解決"],"D020-star":[[],"star","解決"],"D020-cutoff":[["高等学院"],"shield","継続中"],"D020-instrument":[["レティシア","ネッサ","ドーラ","〈宵待ち窓口〉"],"instrument","継続中"],"D021-bridge":[["エルナ"],"gate","一区切り"],"D021-shop":[["ネッサ","ドーラ","〈宵待ち窓口〉"],"instrument","継続中"],"D021-stop":[["エイル"],"training","一区切り"],"D022-refund":[["テッサ","エルナ","ヴィオラ"],"blue","解決"],"D022-pledge":[["レティシア","ドーラ","マルセラ","〈宵待ち窓口〉"],"instrument","継続中"],"D022-base":[[],"shield","継続中"],"D022-stone":[[],"leaf","継続中"],"D023-frost":[["ティナ","エイル","チル"],"ice","継続中"],"D023-alignment":[["高等学院"],"shield","継続中"],"D023-escort":[["ロザ","ネッサ","〈宵待ち窓口〉"],"escort","継続中"],"D023-leaf":[[],"leaf","解決"],"D024-fish":[["レティシア"],"fish","継続中"],"D024-shade":[["エイル","チル"],"ice","一区切り"],"D024-saucer":[["レティシア","リネット"],"saucer","継続中"],"D025-route":[["〈継ぎ縄〉","捜査局"],"route","継続中"],"D025-paint":[["レティシア"],"fish","継続中"],"D025-canvas":[["レティシア","リネット"],"saucer","継続中"],"D026-fourth":[["レティシア","モーラ"],"fish","一区切り"],"D026-safety":[["アガタ","高等学院"],"shield","継続中"],"D026-substitute":[["ロザ"],"fund","継続中"],"D027-missed":[["マルタ","〈帰り灯〉"],"pass","継続中"],"D027-seal":[["ダリア","グレタ","〈端数組〉"],"share","継続中"],"D027-wide":[["〈帰り灯〉"],"pass","継続中"],"D028-taste":[["ロゼ"],"roses","一区切り"],"D028-six":[["アガタ"],"shield","継続中"],"D028-picture":[["レティシア","リネット"],"saucer","継続中"],"D028-sound":[["マルタ","〈継ぎ縄〉"],"route","継続中"],"D029-box":[["ドーラ","ヴァネ"],"box","継続中"],"D029-board":[["〈帰り灯〉"],"pass","継続中"],"D029-stamp":[["ダリア","グレタ","〈端数組〉"],"share","継続中"],"D029-academy":[["アガタ","高等学院"],"shield","継続中"],"D029-work":[["〈継ぎ縄〉"],"route","一区切り"],"D030-box":[["サビナ"],"",""],"D030-stones":[["ユノ","ネム"],"",""],"D030-flower":[["ティナ","マリエ"],"flowers","継続中"],"D031-earring":[[],"earring","継続中"],"D031-blue":[["ヴィオラ"],"sample","継続中"],"D031-landing":[["ピア"],"",""],"D032-chalk":[["カナリア"],"",""],"D032-flowers":[["ティナ","マリエ"],"flowers","一区切り"],"D032-closing":[["ドーラ","マルセラ"],"instrument","継続中"],"D033-shield":[["高等学院"],"shield","継続中"],"D033-share":[["ダリア","グレタ","〈端数組〉"],"share","継続中"],"D033-instrument":[["ドーラ","マルセラ","〈昨日の宝箱〉"],"instrument","継続中"],"D033-blue":[["ヴィオラ","藍秤商会"],"sample","解決"]}}, lastIssue = 33;
+const byId = id => document.getElementById(id);
+const picker = byId('issuePicker');
+const tabs = [...document.querySelectorAll('nav button')];
+const $ = (tag, text='', cls='') => {
+  const el=document.createElement(tag);
+  el.textContent=text; el.className=cls; return el;
+};
+function link(text, hash, cls=''){
+  const a=$('a',text,cls); a.href='#'+hash; return a;
+}
+const numberOf=id=>Number(id.slice(1).split('-')[0]);
+const edition=d=>'第'+d+'日号';
+const feature=(kind,name,d)=>kind+'-'+d+'-'+encodeURIComponent(name);
+const articles = new Map([...document.querySelectorAll('article[data-id]')].map(el=>[el.dataset.id,el]));
+const ids=Object.keys(reader.links);
+const headline=id=>articles.get(id).querySelector('h3').textContent;
+const voteText='「小説化希望」は全号の累計で集計。次の短編は未小説化の最多票から選び、同票なら抽選します。';
+const views={news:'issue-'+lastIssue,archive:'issue-'+picker.value,city:'city-'+lastIssue,daily:'day-'+(lastIssue-1)};
+const explain='一般版は読者専用です。街の人々も知らない真相を含みます。';
+const cityNote='街で売られる朝刊です。登場人物が読める情報だけを掲載します。';
+const storyStatus = a => a.querySelector('.storyLink')!==null;
+const issues = new Map([[lastIssue,byId('news')]]);
+for(const panel of document.querySelectorAll('[data-day]')) issues.set(Number(panel.dataset.day),panel);
+
+function pager(d,city=false){
+  const bar=$('div','','pager'), prefix=city?'city-':'issue-';
+  bar.append(d>1?link('← 前日号',prefix+(d-1)):$('span','創刊号'),
+    $('strong',edition(d)+(d===1?'':' ｜ '+(d-1)+'日目の出来事')),
+    d<lastIssue?link('翌日号 →',prefix+(d+1)):$('span','最新号'));
+  return bar;
+}
+
+for(const [d,panel] of issues){
+  const grid=$('div','','columns');
+  panel.querySelector('.tools')?.after(grid);
+  grid.append(...panel.querySelectorAll('article'));
+  const note=$('div','','note');
+  note.append(explain,'　',link('市民版を読む →','city-'+d));
+  if(d>1)note.append('　',link('この日の動き →','day-'+(d-1)));
+  panel.prepend(pager(d),note);
+  panel.append(pager(d));
+  if(d!==lastIssue){
+    const aside=panel.querySelector('aside');
+    aside.replaceWith(link('第'+d+'日号の市民版 →','city-'+d,'cityJump'));
+    const city=$('div');
+    city.append(...aside.querySelector('details').children);
+    city.querySelector('summary').remove();
+    city.id='citizen-'+d; city.hidden=true; byId('city').append(city);
+  }
+}
+const latestCity=$('div');
+latestCity.id='citizen-'+lastIssue;
+latestCity.append(...[...byId('city').children].filter(el=>!el.id&&el.tagName!=='H2'));
+byId('city').append(latestCity);
+for(const [d] of issues){
+  const city=byId('citizen-'+d), note=$('div','','note');
+  note.append(cityNote,'　',link('一般版へ →','issue-'+d));
+  city.prepend(pager(d,true),note); city.append(pager(d,true));
+}
+byId('popular').querySelector('.rankIntro').prepend($('p',voteText));
+const contextIntro=(name,d)=>{
+  if(d>=24&&name==='リネット')return '探偵レティシアの娘。絵の中に隠れられる';
+  if(d>=24&&name==='レティシア')return 'リネットの母。街で探偵事務所を営む';
+  return reader.cast[name];
+};
+
+const groups=new Map(), appearances=new Map();
+function add(map,key,id){
+  if(!map.has(key))map.set(key,[]);
+  map.get(key).push(id);
+}
+for(const id of ids){
+  const [names,key,status]=reader.links[id],a=articles.get(id),d=numberOf(id);
+  const meta=$('div','','byline'), related=$('div','','related');
+  const previous=groups.get(key)?.at(-1);
+  const tag=status==='解決'?'解決':status==='一区切り'?status:key?(previous?'続報':'新規'):(d===1?'街の案内':'街の話題');
+  meta.append($('span',tag,'stamp'+(status==='解決'?' solved':'')));
+  const story=a.querySelector('.storyLink');
+  if(story){
+    meta.append($('span','小説化済','stamp solved'));
+    a.append(story);
+  }
+  meta.append(link('記事リンク',id,'permalink'));
+  a.prepend(meta);
+  if(key){
+    if(previous)related.append(link('← 前回の記事（'+edition(numberOf(previous))+'）',previous));
+    related.append(link('事件簿 ｜ '+reader.cases[key],feature('case',key,d)));
+    add(groups,key,id);
+  }
+  const cast=$('div','','cast');
+  for(const name of names){
+    add(appearances,name,id);
+    const person=link(name,feature('person',name,d));
+    person.append($('span',contextIntro(name,d)));
+    cast.append(person);
+  }
+  if(!story)a.append($('div','次の短編は小説化希望の累計最多票から。同票は抽選。','voteGuide'));
+  if(names.length)a.append(cast);
+  if(key)a.append(related);
+}
+
+function historyList(parent,rows,name){
+  for(const id of rows){
+    const a=articles.get(id),line=$('div','','entry');
+    line.append($('small',edition(numberOf(id))+(storyStatus(a)?'　／　小説化済':'')),link(headline(id),id));
+    const paragraphs=[...a.querySelectorAll('p')].map(p=>p.textContent);
+    const sentence=name&&paragraphs.flatMap(p=>p.split('。')).find(s=>s.includes(name));
+    line.append($('p',sentence?sentence+'。':paragraphs[0]));
+    if(storyStatus(a))line.append(a.querySelector('.storyLink').cloneNode(true));
+    parent.append(line);
+  }
+}
+
+function directory(isPerson,d,key,openOnly){
+  const tab=isPerson?'people':'cases',kind=isPerson?'person':'case';
+  const panel=byId(tab),title=isPerson?'人物図鑑':'事件簿';
+  const map=isPerson?appearances:groups;
+  const subset=k=>(map.get(k)||[]).filter(id=>numberOf(id)<=d);
+  const list=key?subset(key):[];
+  const bar=$('div','','related');
+  panel.replaceChildren($('h2',title));
+  if(list.length)bar.append(link('← 一覧へ',tab+'-'+d));
+  bar.append($('span',edition(d)+'までの一般版から'));
+  if(d<lastIssue)bar.append(link('最新号まで見る →',list.length?feature(kind,key,lastIssue):tab));
+  panel.append(bar);
+  if(list.length){
+    panel.append($('h3',isPerson?key:reader.cases[key]),
+      $('p',isPerson?contextIntro(key,d):'最終報道時の状況　'+reader.links[list.at(-1)][2]));
+    historyList(panel,list,isPerson?key:null);return;
+  }
+  const head=$('div','','related');
+  if(!isPerson){
+    head.append(link('すべて','cases-'+d,openOnly?'':'selected'),link('未解決のみ','open-'+d,openOnly?'selected':''));
+    panel.append($('p','「継続中」は掲載分で決着が確認できない事件です。「一区切り」には謎を残したまま調査を終えたものも含みます。','note'));
+  }
+  const search=$('input');search.type='search';search.placeholder=isPerson?'人物名・組織名・役割で検索':'事件名・見出しで検索';
+  search.setAttribute('aria-label',search.placeholder);
+  head.append(search);
+  const grid=$('div','','cards'),empty=$('p','該当する記録はありません。');
+  panel.append(head,grid,empty);
+  const keys=[...map.keys()].filter(k=>subset(k).length);
+  keys.sort((a,b)=>isPerson?a.localeCompare(b,'ja'):numberOf(subset(b).at(-1))-numberOf(subset(a).at(-1)));
+  for(const k of keys){
+    const rows=subset(k),end=rows.at(-1),status=reader.links[end][2];
+    if(openOnly&&status!=='継続中')continue;
+    const card=link('',feature(kind,k,d));
+    card.append($('small',(isPerson?'関連記事':status)+'　·　'+rows.length+'件　／　'+edition(numberOf(end))),
+      $('strong',isPerson?k:reader.cases[k]),$('span',isPerson?contextIntro(k,d):headline(end)));
+    grid.append(card);
+  }
+  search.oninput=()=>{
+    for(const card of grid.children)card.hidden=!card.textContent.includes(search.value.trim());
+    empty.hidden=!!grid.querySelector('a:not([hidden])');
   };
+  search.oninput();
 }
-const picker=document.querySelector('#issuePicker');
-picker.onchange=()=>document.querySelector('nav [aria-controls="archive"]').click();
 
-function returnToSaucer(){
-  if(location.hash!=='#D024-saucer') return;
-  picker.value='24';
-  picker.onchange();
-  document.getElementById('D024-saucer').scrollIntoView();
+function openReader(hash){
+  if(location.hash==='#'+hash)route();
+  else location.hash=hash;
 }
-window.addEventListener('hashchange',returnToSaucer);
-returnToSaucer();
+function route(){
+  let hash=location.hash.slice(1).replace(/^log-/,'');
+  const target=articles.get(hash);
+  const m=hash.match(/^(issue|city|day|person|case|open|people|cases)-(\d+)(?:-(.+))?$/);
+  let tab='news',d=lastIssue,key='';
+  if(target)d=numberOf(hash);
+  else if(m&&issues.has(Number(m[2]))){
+    d=Number(m[2]);
+    tab=({issue:'news',city:'city',day:'daily',person:'people',case:'cases',open:'cases',people:'people',cases:'cases'})[m[1]];
+    if(m[3])try{key=decodeURIComponent(m[3])}catch{}
+  }else if(['people','cases','popular','novels','city'].includes(hash))tab=hash;
+  if(tab==='news'&&d!==lastIssue){tab='archive';picker.value=d}
+  if(tab==='daily')d=Math.min(d,lastIssue-1);
+  for(const t of tabs){
+    const id=t.getAttribute('aria-controls'),active=id===tab;
+    t.setAttribute('aria-pressed',String(active));byId(id).hidden=!active;
+  }
+  for(const [n,el] of issues){
+    if(n!==lastIssue)el.hidden=n!==d||tab!=='archive';
+    byId('citizen-'+n).hidden=n!==d;
+  }
+  const dated=['news','archive','city'].includes(tab);
+  const caption=dated?(tab==='city'?'市民版':'一般版')+(d>1?' ｜ '+(d-1)+'日目の出来事':' ｜ 創刊号'):
+    document.querySelector('nav [aria-controls="'+tab+'"]').textContent;
+  document.querySelector('.meta span').textContent=dated?edition(d)+'　'+'日月火水木金土'[(d+4)%7]+'曜日':'ベルフォード通信';
+  document.querySelector('.meta span:last-child').textContent=caption;
+  document.title=byId('toTop').previousElementSibling.textContent='ベルフォード通信 ｜ '+(dated?edition(d)+' ':'')+caption;
+  if(tab==='people'||tab==='cases')directory(tab==='people',d,key,m?.[1]==='open');
+  if(tab==='daily')window.dispatchEvent(new CustomEvent('readerDay',{detail:d}));
+  document.querySelector('.spotlight')?.classList.remove('spotlight');
+  if(target){
+    target.classList.add('spotlight'); target.querySelector('details').open=true;
+    document.title=headline(hash)+' ｜ '+edition(d);
+    target.scrollIntoView({block:'start'});
+  }else window.scrollTo(0,0);
+}
+for(const tab of tabs)tab.onclick=()=>{
+  const id=tab.getAttribute('aria-controls');
+  if(id==='archive')views.archive='issue-'+picker.value;
+  if(id==='city')views.city='city-'+(!byId('archive').hidden?picker.value:lastIssue);
+  if(id==='daily')views.daily='day-'+(byId('logDay').value||lastIssue-1);
+  openReader(views[id]||id);
+};
+picker.onchange=()=>openReader('issue-'+picker.value);
+byId('toTop').onclick=e=>{e.preventDefault();window.scrollTo(0,0)};
+document.addEventListener('click',e=>{
+  const summary=e.target.closest('article summary');
+  if(summary){
+    e.preventDefault();
+    const id=summary.closest('article').dataset.id;
+    const detail=summary.closest('details');
+    if(detail.open){
+      detail.open=false;
+      if(location.hash==='#'+id||location.hash==='#log-'+id){
+        history.replaceState(null,'','#issue-'+numberOf(id));
+        articles.get(id).classList.remove('spotlight');
+        document.title=byId('toTop').previousElementSibling.textContent;
+      }
+    }else openReader(id);
+    return;
+  }
+  if(e.target.closest('.collapse')&&document.querySelector('.spotlight')){
+    const active=document.querySelector('.spotlight');
+    active.classList.remove('spotlight');
+    history.replaceState(null,'','#issue-'+numberOf(active.dataset.id));
+    document.title=byId('toTop').previousElementSibling.textContent;
+  }
+  const a=e.target.closest('a[href^="#"]');
+  if(a&&a.hash===location.hash&&a.id!=='toTop'){e.preventDefault();route()}
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('DOMContentLoaded',route);
 
-function returnToStory_1(){
-  if(location.hash!=='#D028-picture') return;
-  picker.value='28';
-  picker.onchange();
-  document.getElementById('D028-picture').scrollIntoView();
-}
-window.addEventListener('hashchange',returnToStory_1);
-returnToStory_1();
-for(const link of document.querySelectorAll('.novelSource')){
-  link.addEventListener('click',()=>{
-    if(location.hash===link.hash) history.replaceState(null,'',location.pathname+location.search);
-  });
-}
 for(const bar of document.querySelectorAll('.tools')){
   const stories=[...bar.parentElement.querySelectorAll('article details')];
   const expand=bar.querySelector('.expand'), collapse=bar.querySelector('.collapse');
@@ -668,14 +905,7 @@ for(const bar of document.querySelectorAll('.tools')){
         const title=element('span',article.querySelector('h2,h3').textContent);
         title.prepend(element('small','第'+Number(article.dataset.id.slice(1).split('-')[0])+'日'));
         row.append(element('b',rank+'位'),title,element('strong',votes(article)+'票 ›'));
-        row.onclick=()=>{
-          const back=article.closest('[data-day]');
-          if(back) picker.value=back.dataset.day;
-          document.querySelector('nav [aria-controls="'+article.closest('section').id+'"]').click();
-          article.querySelector('details').open=true;
-          article.querySelector('summary').focus({preventScroll:true});
-          article.scrollIntoView();
-        };
+        row.onclick=()=>openReader(article.dataset.id);
         board.append(row);
       });
     }
