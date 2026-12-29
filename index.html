@@ -81,6 +81,11 @@ font:600 15px/1.7 system-ui,sans-serif;text-decoration:none;border-radius:3px}
 .storyLink:hover,.storyLink:focus-visible{background:#873e29;text-decoration:underline}
 #D002-gate,#D003-glue,#D004-air,#D004-ballot,#D004-oven,#D005-last,#D005-map,#D006-crate,#D006-crossing,#D007-cart,#D008-bag,#D008-four,#D008-source,#D010-parts,#D011-night,#D011-rescue,#D011-rest,#D012-denial,#D012-repair,#D013-parcels,#D014-cover,#D015-sail,#D017-lost,#D017-shield,#D018-glove,#D018-range,#D020-star,#D021-bridge,#D021-shop,#D022-pledge,#D022-stone,#D023-escort,#D023-frost,#D024-saucer,#D026-fourth,#D028-picture,#D028-sound,#D028-taste,#D029-box,#D029-stamp,#D029-work,#D030-box,#D030-flower,#D030-stones,#D031-earring,#D031-landing,#D032-chalk,#D032-closing,#D033-blue,#D033-shield,#D034-arrow,#D034-shoe,#D036-bird,#D036-draw,#D036-elbow,#D036-fork,#D036-freight,#D036-heel,#D036-meal,#D036-price,#D036-room,#D036-short{scroll-margin-top:1rem}
 
+#voiceSelect{font:inherit;max-width:100%;background:inherit;color:inherit;padding:.35em}
+#voiceProfile:not(:empty){margin:1em 0;padding:1em;border-left:3px solid #99462f;background:#f6efde}
+.novelItem[hidden]{display:none}
+.novelItem .voice{font-size:.95em;line-height:1.8;margin:.5em 0}
+.novelItem .voice strong{color:#83412d}
 .novelItem{padding:20px 0;border-top:1px solid #b6afa0}
 .novelItem a{color:inherit}.novelItem p{margin:.5em 0 0}
 /* Reader edition */
@@ -541,69 +546,69 @@ body header nav[aria-label="紙面"] button{font-size:clamp(11px,3.15vw,14px);pa
 <div id="rankings" aria-live="polite">集計を読み込んでいます…</div>
 </section>
 <section hidden id="novels" class="reading"><h2>小説一覧</h2><p>新聞の記事から生まれた小説です。題名を押すと本文が開きます。</p>
-<div class="novelList">
-<div class="novelItem"><h3><a href="D036-bird.html">はねは、うごかさないこと</a></h3><p>元の記事　<a class="novelSource" href="#D036-bird">第36日号　羽を畳まず、影の鳥が口を開いた</a></p></div>
-<div class="novelItem"><h3><a href="D036-draw.html">どうぞお先に</a></h3><p>元の記事　<a class="novelSource" href="#D036-draw">第36日号　札も時刻も同じ二組、今回だけはくじで決める</a></p></div>
-<div class="novelItem"><h3><a href="D036-elbow.html">相手が動かない</a></h3><p>元の記事　<a class="novelSource" href="#D036-elbow">第36日号　担架を前へ運ぶため、先頭が半歩下がった</a></p></div>
-<div class="novelItem"><h3><a href="D036-fork.html">転ぶ石</a></h3><p>元の記事　<a class="novelSource" href="#D036-fork">第36日号　昨日は三対一、今日は四人とも同じ壁を選んだ</a></p></div>
-<div class="novelItem"><h3><a href="D036-freight.html">空で帰る人</a></h3><p>元の記事　<a class="novelSource" href="#D036-freight">第36日号　帰り荷は二つ、受け渡しの間は一時間</a></p></div>
-<div class="novelItem"><h3><a href="D036-heel.html">小さいほうの椅子の脚</a></h3><p>元の記事　<a class="novelSource" href="#D036-heel">第36日号　片靴の踵と同じ三角が、修理店の広告に</a></p></div>
-<div class="novelItem"><h3><a href="D036-meal.html">かゆ、かゆ、たまご</a></h3><p>元の記事　<a class="novelSource" href="#D036-meal">第36日号　楽器に六割を払ったら、次の仕事まで食べていけるか</a></p></div>
-<div class="novelItem"><h3><a href="D036-price.html">昨日の紙の者です</a></h3><p>元の記事　<a class="novelSource" href="#D036-price">第36日号　相談料の見本、扉を開ける前に読めます</a></p></div>
-<div class="novelItem"><h3><a href="D036-room.html">当直机の平和</a></h3><p>元の記事　<a class="novelSource" href="#D036-room">第36日号　昼は満室、夜だけ空いた小面談室</a></p></div>
-<div class="novelItem"><h3><a href="D036-short.html">金額の欄</a></h3><p>元の記事　<a class="novelSource" href="#D036-short">第36日号　使い道の空いた入金、それでも一人分に届かず</a></p></div>
-<div class="novelItem"><h3><a href="D034-arrow.html">見出しは〈四つ葉〉でお願いします</a></h3><p>元の記事　<a class="novelSource" href="#D034-arrow">第34日号　薬草の依頼を探した新人班長、帰り道の矢印が逆だと気づく</a></p></div>
-<div class="novelItem"><h3><a href="D034-shoe.html">右足だけの借り</a></h3><p>元の記事　<a class="novelSource" href="#D034-shoe">第34日号　片方だけの靴を持って探偵事務所へ　旅人が捜すのは貸し主</a></p></div>
-<div class="novelItem"><h3><a href="D033-blue.html">差し支えなし</a></h3><p>元の記事　<a class="novelSource" href="#D033-blue">第33日号　藍秤商会、注文に近い青で納品　買い手から返答</a></p></div>
-<div class="novelItem"><h3><a href="D033-shield.html">始めない、という手順</a></h3><p>元の記事　<a class="novelSource" href="#D033-shield">第33日号　学院、六人の演習再開を見送り　自動盾の予備系を再点検へ</a></p></div>
-<div class="novelItem"><h3><a href="D032-chalk.html">ただいまの練習</a></h3><p>元の記事　<a class="novelSource" href="#D032-chalk">第32日号　黒板の二行目</a></p></div>
-<div class="novelItem"><h3><a href="D032-closing.html">十一のうちの九</a></h3><p>元の記事　<a class="novelSource" href="#D032-closing">第32日号　閉店まであと一時間</a></p></div>
-<div class="novelItem"><h3><a href="D031-earring.html">知り合いの落とし物</a></h3><p>元の記事　<a class="novelSource" href="#D031-earring">第31日号　探偵事務所に、赤い片耳飾りの相談</a></p></div>
-<div class="novelItem"><h3><a href="D031-landing.html">王様は手を叩く</a></h3><p>元の記事　<a class="novelSource" href="#D031-landing">第31日号　ピアは足音を消したい</a></p></div>
-<div class="novelItem"><h3><a href="D030-box.html">傾けないと開かない</a></h3><p>元の記事　<a class="novelSource" href="#D030-box">第30日号　ばねを抜いた箱</a></p></div>
-<div class="novelItem"><h3><a href="D030-flower.html">留守中の決定事項</a></h3><p>元の記事　<a class="novelSource" href="#D030-flower">第30日号　神殿に咲く布の花</a></p></div>
-<div class="novelItem"><h3><a href="D030-stones.html">左の角がほしい</a></h3><p>元の記事　<a class="novelSource" href="#D030-stones">第30日号　中庭の小さな勝負</a></p></div>
-<div class="novelItem"><h3><a href="D029-box.html">干物で覚える</a></h3><p>元の記事　<a class="novelSource" href="#D029-box">第29日号　演奏中のドーラの銭箱から銀貨と銅貨　男を見た店員は急ぎの客と思い込む</a></p></div>
-<div class="novelItem"><h3><a href="D029-stamp.html">三枚の祝儀</a></h3><p>元の記事　<a class="novelSource" href="#D029-stamp">第29日号　ダリア、修繕の指示を否定　承認印は毎月まとめて押すと説明</a></p></div>
-<div class="novelItem"><h3><a href="D029-work.html">待つ人の欄</a></h3><p>元の記事　<a class="novelSource" href="#D029-work">第29日号　帰り道を探し続けた二人、無登録の入坑をやめて荷役へ</a></p></div>
-<div class="novelItem"><h3><a href="D028-picture.html">怪盗は手をつながない</a></h3><p>元の記事　<a class="novelSource" href="#D028-picture">第28日号　母娘が「雨の橋」の展示室を確認　絵には触れず</a></p></div>
-<div class="novelItem"><h3><a href="D028-sound.html">左へ回る道</a></h3><p>元の記事　<a class="novelSource" href="#D028-sound">第28日号　荷を一つに減らして再入坑　水音を聞いて引き返す</a></p></div>
-<div class="novelItem"><h3><a href="D028-taste.html">渋い梨、ひとつ</a></h3><p>元の記事　<a class="novelSource" href="#D028-taste">第28日号　形が悪ければ半値か　ロゼ、二つの梨の味を入れ替える</a></p></div>
-<div class="novelItem"><h3><a href="D026-fourth.html">本日の魚</a></h3><p>元の記事　<a class="novelSource" href="#D026-fourth">第26日号　看板に四匹目の魚　女将、描き手不明のまま調査を終了</a></p></div>
-<div class="novelItem"><h3><a href="D024-saucer.html">まちがいは三つ</a></h3><p>元の記事　<a class="novelSource" href="#D024-saucer">第24日号　母の受け皿に偽の予告状　リネット、添削を受けられず</a></p></div>
-<div class="novelItem"><h3><a href="D023-escort.html">自分の声で</a></h3><p>元の記事　<a class="novelSource" href="#D023-escort">第23日号　夜の荷の付き添い、ネッサが断った依頼にロザが名乗り</a></p></div>
-<div class="novelItem"><h3><a href="D023-frost.html">木陰は東へ動く</a></h3><p>元の記事　<a class="novelSource" href="#D023-frost">第23日号　稽古の足は止まったが、昼寝は中断　中庭で洗濯物まで凍る</a></p></div>
-<div class="novelItem"><h3><a href="D022-pledge.html">売れない場所</a></h3><p>元の記事　<a class="novelSource" href="#D022-pledge">第22日号　ドーラの楽器、店の控えに買い戻し条項　手付金で期限延長</a></p></div>
-<div class="novelItem"><h3><a href="D022-stone.html">妻と口をきかずに地下二階へ行く方法</a></h3><p>元の記事　<a class="novelSource" href="#D022-stone">第22日号　地下２階、石を一つ回収すると葉の向きが元通りに</a></p></div>
-<div class="novelItem"><h3><a href="D021-bridge.html">ねこのいる塀で曲がる</a></h3><p>元の記事　<a class="novelSource" href="#D021-bridge">第21日号　エルナの街案内、旅人が一人で橋まで到着</a></p></div>
-<div class="novelItem"><h3><a href="D021-shop.html">丁寧すぎるお客さま</a></h3><p>元の記事　<a class="novelSource" href="#D021-shop">第21日号　〈宵待ち窓口〉、楽器の持ち出し依頼を受任　古道具店の店頭には見当たらず</a></p></div>
-<div class="novelItem"><h3><a href="D020-star.html">七つ目の数えかた</a></h3><p>元の記事　<a class="novelSource" href="#D020-star">第20日号　七つ目の星は縫い代の中　傘に裏から灯りを当てて確認</a></p></div>
-<div class="novelItem"><h3><a href="D018-glove.html">左手だけ</a></h3><p>元の記事　<a class="novelSource" href="#D018-glove">第18日号　相手に会わずに手袋を返したい　ラタが選んだ落とし物窓口</a></p></div>
-<div class="novelItem"><h3><a href="D018-range.html">お急ぎください</a></h3><p>元の記事　<a class="novelSource" href="#D018-range">第18日号　自動盾の反応範囲に退場口　負傷した誘導員は勤務に復帰</a></p></div>
-<div class="novelItem"><h3><a href="D017-lost.html">手袋のことだけ</a></h3><p>元の記事　<a class="novelSource" href="#D017-lost">第17日号　落とし物の相談から襲撃の申告へ　ルッツが初めて事情を話す</a></p></div>
-<div class="novelItem"><h3><a href="D017-shield.html">四十八秒の順番</a></h3><p>元の記事　<a class="novelSource" href="#D017-shield">第17日号　公開演習で自動盾が退場口に進出　停止までの48秒</a></p></div>
-<div class="novelItem"><h3><a href="D015-sail.html">帆を縫った人</a></h3><p>元の記事　<a class="novelSource" href="#D015-sail">第15日号　小舟の帆を試す一家にミモザが二人　下見のソナが目撃</a></p></div>
-<div class="novelItem"><h3><a href="D014-cover.html">犯人は表紙にいる</a></h3><p>元の記事　<a class="novelSource" href="#D014-cover">第14日号　偽の表紙で口論、リネットが絵の中に隠れる</a></p></div>
-<div class="novelItem"><h3><a href="D013-parcels.html">読むのは妹</a></h3><p>元の記事　<a class="novelSource" href="#D013-parcels">第13日号　殻虫が運んだ宛名は二枚とも読めた　それでも配達できない二包</a></p></div>
-<div class="novelItem"><h3><a href="D012-denial.html">はい、か、いいえで</a></h3><p>元の記事　<a class="novelSource" href="#D012-denial">第12日号　見舞金の受取人、回復後の支給を否定</a></p></div>
-<div class="novelItem"><h3><a href="D012-repair.html">口述につき乱筆</a></h3><p>元の記事　<a class="novelSource" href="#D012-repair">第12日号　留め具を直せる整備工が見つかる　夜の故障には対応できず</a></p></div>
-<div class="novelItem"><h3><a href="D011-night.html">席料は折半</a></h3><p>元の記事　<a class="novelSource" href="#D011-night">第11日号　何晩置いても頼んだのは一晩　残りの保管料は店が負担</a></p></div>
-<div class="novelItem"><h3><a href="D011-rescue.html">踏んだ者</a></h3><p>元の記事　<a class="novelSource" href="#D011-rescue">第11日号　匿名の通報から足場の破損を確認　救難班が別の道で負傷者を搬送</a></p></div>
-<div class="novelItem"><h3><a href="D011-rest.html">呼んでいい場合</a></h3><p>元の記事　<a class="novelSource" href="#D011-rest">第11日号　支部長の非番、カティアが代行　リィーアは休養に</a></p></div>
-<div class="novelItem"><h3><a href="D010-parts.html">曲がったままで貸してください</a></h3><p>元の記事　<a class="novelSource" href="#D010-parts">第10日号　ベル、使用中の留め具は外さず　曲がった予備を修理の見本に</a></p></div>
-<div class="novelItem"><h3><a href="D008-bag.html">報告書に書けないこと</a></h3><p>元の記事　<a class="novelSource" href="#D008-bag">第8日号　二袋分の控えに「一袋だけ」　顔料を引き取った店が証言</a></p></div>
-<div class="novelItem"><h3><a href="D008-four.html">胸の隠しに入る大きさ</a></h3><p>元の記事　<a class="novelSource" href="#D008-four">第8日号　案内図の予約票に四枚目　発注は受取人の確認後に</a></p></div>
-<div class="novelItem"><h3><a href="D008-source.html">誰が見たか</a></h3><p>元の記事　<a class="novelSource" href="#D008-source">第8日号　匿名図の情報源、荷運びが名前の提供を断る</a></p></div>
-<div class="novelItem"><h3><a href="D007-cart.html">五文字ぶん</a></h3><p>元の記事　<a class="novelSource" href="#D007-cart">第7日号　「渡り場再開」に荷運び二組が問い合わせ　朝報が訂正札</a></p></div>
-<div class="novelItem"><h3><a href="D006-crate.html">字のきれいな人</a></h3><p>元の記事　<a class="novelSource" href="#D006-crate">第6日号　青い顔料の二袋目、受取人の欄に「戻り箱七」</a></p></div>
-<div class="novelItem"><h3><a href="D006-crossing.html">空の籠</a></h3><p>元の記事　<a class="novelSource" href="#D006-crossing">第6日号　渡り場から二人がかりで回収したのは空の籠　薬草は放棄</a></p></div>
-<div class="novelItem"><h3><a href="D005-last.html">三十本目の話をさせてほしい</a></h3><p>元の記事　<a class="novelSource" href="#D005-last">第5日号　最後の一本でようやく真ん中　ガス、次は一本目に照準</a></p></div>
-<div class="novelItem"><h3><a href="D005-map.html">反対意見の原稿</a></h3><p>元の記事　<a class="novelSource" href="#D005-map">第5日号　〈道草〉の案内図、表紙には四人の道具</a></p></div>
-<div class="novelItem"><h3><a href="D004-air.html">六時三十五分の人</a></h3><p>元の記事　<a class="novelSource" href="#D004-air">第4日号　地下５階の温風、観測原票を分岐で引き継ぎ</a></p></div>
-<div class="novelItem"><h3><a href="D004-ballot.html">鍵のない箱</a></h3><p>元の記事　<a class="novelSource" href="#D004-ballot">第4日号　一票差で匿名の通報に道　まず七日間</a></p></div>
-<div class="novelItem"><h3><a href="D004-oven.html">剣は冷めてから持つ</a></h3><p>元の記事　<a class="novelSource" href="#D004-oven">第4日号　支部長が先に押さえた窯の時間　姉妹の剣パン、柄まで無事</a></p></div>
-<div class="novelItem"><h3><a href="D003-glue.html">矢印の味</a></h3><p>元の記事　<a class="novelSource" href="#D003-glue">第3日号　青い矢印、削れたのは魚の膠を使った方だけ</a></p></div>
-<div class="novelItem"><h3><a href="D002-gate.html">四十二番目の門について</a></h3><p>元の記事　<a class="novelSource" href="#D002-gate">第2日号　街の内と外で門の左右が逆　旅人の指摘で案内図に一工夫</a></p></div>
+<label>登場人物で絞り込む　<select id="voiceSelect"><option value="">全員</option><option data-intro="">〈継ぎ縄〉の一員</option><option data-intro="">アガタ</option><option data-intro="">イゼル</option><option data-intro="">イダ</option><option data-intro="">イリス</option><option data-intro="">エイル</option><option data-intro="新人冒険者班〈四つ葉〉で灯りを担う。">エステル</option><option data-intro="">エルナ</option><option data-intro="">オズマ</option><option data-intro="パンを焼く窯の番をしている。">オルガ</option><option data-intro="">オルネラ</option><option data-intro="">カティア</option><option data-intro="">カナリア</option><option data-intro="">ガス</option><option data-intro="">クレハ</option><option data-intro="">グレタ</option><option data-intro="">コレット</option><option data-intro="">サビナ</option><option data-intro="">サーシャ</option><option data-intro="">ソナ</option><option data-intro="">ダリア</option><option data-intro="">チル</option><option data-intro="">ティナ</option><option data-intro="">テッサ</option><option data-intro="">デルマ</option><option data-intro="">トビア</option><option data-intro="">トルク</option><option data-intro="">ドーラ</option><option data-intro="">ナディ</option><option data-intro="">ネッサ</option><option data-intro="">ネム</option><option data-intro="">バルド</option><option data-intro="">ピア</option><option data-intro="七人のギルド長が集まる会議の書記。">フランカ</option><option data-intro="">ブリナ</option><option data-intro="">ヘルミ</option><option data-intro="">ベル</option><option data-intro="">マリエ</option><option data-intro="">マルセラ</option><option data-intro="">マルタ</option><option data-intro="">ミナ</option><option data-intro="">ミモザ</option><option data-intro="新人冒険者班〈四つ葉〉の一員。">ミュゼ</option><option data-intro="">モーラ</option><option data-intro="">ユノ</option><option data-intro="テッサに荷札の書き方を教えた先輩。">ヨハンナ</option><option data-intro="地下で若い伝令と一緒に到着を待つ。">ヨルク</option><option data-intro="">ラタ</option><option data-intro="">リィーア</option><option data-intro="">リスティ</option><option data-intro="">リネット</option><option data-intro="">ルチア</option><option data-intro="">ルッツ</option><option data-intro="">レティシア</option><option data-intro="小舟の帆を縫った人。">レナ</option><option data-intro="">ロザ</option><option data-intro="">ロゼ</option><option data-intro="">ロッカ</option><option data-intro="">ヴァレナ</option><option data-intro="">ヴィオラ</option><option data-intro="">三年二組の掲示係</option><option data-intro="">伝令班の若手</option><option data-intro="">地下に潜る夫</option><option data-intro="">干物屋の店員</option><option data-intro="">床屋</option><option data-intro="">投書の主</option><option data-intro="">採取組の男</option><option data-intro="">支部の当直職員</option><option data-intro="">救難一班の隊員</option><option data-intro="">整備工の娘</option><option data-intro="">桶職人</option><option data-intro="">種売りの旅人</option><option data-intro="">誘導員</option><option data-intro="">車引き</option><option data-intro="">運搬組の姉</option><option data-intro="">門を数える旅人</option></select></label><div id="voiceProfile" aria-live="polite"></div><div class="novelList">
+<div class="novelItem"><h3><a href="D036-bird.html">はねは、うごかさないこと</a></h3><div class="voice" data-names="三年二組の掲示係 ベル"><strong>視点　三年二組の掲示係</strong>　教室の掲示を受け持つ、影絵が得意な男の子。 <a href="#voice-%E4%B8%89%E5%B9%B4%E4%BA%8C%E7%B5%84%E3%81%AE%E6%8E%B2%E7%A4%BA%E4%BF%82">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-bird">第36日号　羽を畳まず、影の鳥が口を開いた</a></p></div>
+<div class="novelItem"><h3><a href="D036-draw.html">どうぞお先に</a></h3><div class="voice" data-names="車引き イダ"><strong>視点　車引き</strong>　先に荷を置いた組の一人。相手の組と話し合いに来た。 <a href="#voice-%E8%BB%8A%E5%BC%95%E3%81%8D">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-draw">第36日号　札も時刻も同じ二組、今回だけはくじで決める</a></p></div>
+<div class="novelItem"><h3><a href="D036-elbow.html">相手が動かない</a></h3><div class="voice" data-names="バルド クレハ オズマ ヴァレナ"><strong>視点　バルド</strong>　前線班〈遠雷〉の遊撃役。仲間の背後を守る。 <a href="#voice-%E3%83%90%E3%83%AB%E3%83%89">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-elbow">第36日号　担架を前へ運ぶため、先頭が半歩下がった</a></p></div>
+<div class="novelItem"><h3><a href="D036-fork.html">転ぶ石</a></h3><div class="voice" data-names="トルク エステル リスティ ミュゼ コレット"><strong>視点　トルク</strong>　新人冒険者班〈四つ葉〉で盾を持つ。仲間と地図を囲んでいる。 <a href="#voice-%E3%83%88%E3%83%AB%E3%82%AF">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-fork">第36日号　昨日は三対一、今日は四人とも同じ壁を選んだ</a></p></div>
+<div class="novelItem"><h3><a href="D036-freight.html">空で帰る人</a></h3><div class="voice" data-names="サーシャ"><strong>視点　サーシャ</strong>　一人で地下の荷を運ぶ。帰り道にも背負える荷を探している。 <a href="#voice-%E3%82%B5%E3%83%BC%E3%82%B7%E3%83%A3">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-freight">第36日号　帰り荷は二つ、受け渡しの間は一時間</a></p></div>
+<div class="novelItem"><h3><a href="D036-heel.html">小さいほうの椅子の脚</a></h3><div class="voice" data-names="レティシア リネット"><strong>視点　レティシア</strong>　探偵事務所の所長。娘のリネットが助手を務める。 <a href="#voice-%E3%83%AC%E3%83%86%E3%82%A3%E3%82%B7%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-heel">第36日号　片靴の踵と同じ三角が、修理店の広告に</a></p></div>
+<div class="novelItem"><h3><a href="D036-meal.html">かゆ、かゆ、たまご</a></h3><div class="voice" data-names="ドーラ マルセラ"><strong>視点　ドーラ</strong>　流しの弦楽器弾き。食事代も歌にして覚える。 <a href="#voice-%E3%83%89%E3%83%BC%E3%83%A9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-meal">第36日号　楽器に六割を払ったら、次の仕事まで食べていけるか</a></p></div>
+<div class="novelItem"><h3><a href="D036-price.html">昨日の紙の者です</a></h3><div class="voice" data-names="投書の主"><strong>視点　投書の主</strong>　料金について、昨日も箱に手紙を入れた。 <a href="#voice-%E6%8A%95%E6%9B%B8%E3%81%AE%E4%B8%BB">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-price">第36日号　相談料の見本、扉を開ける前に読めます</a></p></div>
+<div class="novelItem"><h3><a href="D036-room.html">当直机の平和</a></h3><div class="voice" data-names="支部の当直職員"><strong>視点　支部の当直職員</strong>　捜査局の夜の留守を預かり、来た人の話を聞く。 <a href="#voice-%E6%94%AF%E9%83%A8%E3%81%AE%E5%BD%93%E7%9B%B4%E8%81%B7%E5%93%A1">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-room">第36日号　昼は満室、夜だけ空いた小面談室</a></p></div>
+<div class="novelItem"><h3><a href="D036-short.html">金額の欄</a></h3><div class="voice" data-names="ダリア"><strong>視点　ダリア</strong>　ギルドの分配担当。新人に渡す祝いの包みを用意する。 <a href="#voice-%E3%83%80%E3%83%AA%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D036-short">第36日号　使い道の空いた入金、それでも一人分に届かず</a></p></div>
+<div class="novelItem"><h3><a href="D034-arrow.html">見出しは〈四つ葉〉でお願いします</a></h3><div class="voice" data-names="リスティ トルク エステル ミュゼ コレット"><strong>視点　リスティ</strong>　新人冒険者班〈四つ葉〉の班長。得物は槍。 <a href="#voice-%E3%83%AA%E3%82%B9%E3%83%86%E3%82%A3">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D034-arrow">第34日号　薬草の依頼を探した新人班長、帰り道の矢印が逆だと気づく</a></p></div>
+<div class="novelItem"><h3><a href="D034-shoe.html">右足だけの借り</a></h3><div class="voice" data-names="種売りの旅人"><strong>視点　種売りの旅人</strong>　豆や花の種を荷に、村から村へ歩いて商う。 <a href="#voice-%E7%A8%AE%E5%A3%B2%E3%82%8A%E3%81%AE%E6%97%85%E4%BA%BA">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D034-shoe">第34日号　片方だけの靴を持って探偵事務所へ　旅人が捜すのは貸し主</a></p></div>
+<div class="novelItem"><h3><a href="D033-blue.html">差し支えなし</a></h3><div class="voice" data-names="ヴィオラ"><strong>視点　ヴィオラ</strong>　顔料問屋の二代目。注文と納品の控えを手元に置いている。 <a href="#voice-%E3%83%B4%E3%82%A3%E3%82%AA%E3%83%A9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D033-blue">第33日号　藍秤商会、注文に近い青で納品　買い手から返答</a></p></div>
+<div class="novelItem"><h3><a href="D033-shield.html">始めない、という手順</a></h3><div class="voice" data-names="アガタ"><strong>視点　アガタ</strong>　高等学院の術師。自動盾の働きを測っている。 <a href="#voice-%E3%82%A2%E3%82%AC%E3%82%BF">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D033-shield">第33日号　学院、六人の演習再開を見送り　自動盾の予備系を再点検へ</a></p></div>
+<div class="novelItem"><h3><a href="D032-chalk.html">ただいまの練習</a></h3><div class="voice" data-names="カナリア"><strong>視点　カナリア</strong>　仕立屋の娘。小さな黒板に言葉を書いて人と話す。 <a href="#voice-%E3%82%AB%E3%83%8A%E3%83%AA%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D032-chalk">第32日号　黒板の二行目</a></p></div>
+<div class="novelItem"><h3><a href="D032-closing.html">十一のうちの九</a></h3><div class="voice" data-names="ドーラ マルセラ"><strong>視点　ドーラ</strong>　街を流して弦を弾く。古道具屋のマルセラに話がある。 <a href="#voice-%E3%83%89%E3%83%BC%E3%83%A9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D032-closing">第32日号　閉店まであと一時間</a></p></div>
+<div class="novelItem"><h3><a href="D031-earring.html">知り合いの落とし物</a></h3><div class="voice" data-names="床屋"><strong>視点　床屋</strong>　二十六年、客の髪を切りながら身の上話を聞いてきた。 <a href="#voice-%E5%BA%8A%E5%B1%8B">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D031-earring">第31日号　探偵事務所に、赤い片耳飾りの相談</a></p></div>
+<div class="novelItem"><h3><a href="D031-landing.html">王様は手を叩く</a></h3><div class="voice" data-names="ピア"><strong>視点　ピア</strong>　人形劇団〈星降る馬車〉の軽業師。今日の稽古相手は人形の王様。 <a href="#voice-%E3%83%94%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D031-landing">第31日号　ピアは足音を消したい</a></p></div>
+<div class="novelItem"><h3><a href="D030-box.html">傾けないと開かない</a></h3><div class="voice" data-names="サビナ"><strong>視点　サビナ</strong>　錠前職人。作った箱を父に見てもらいたい。 <a href="#voice-%E3%82%B5%E3%83%93%E3%83%8A">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D030-box">第30日号　ばねを抜いた箱</a></p></div>
+<div class="novelItem"><h3><a href="D030-flower.html">留守中の決定事項</a></h3><div class="voice" data-names="マリエ ティナ"><strong>視点　マリエ</strong>　神殿の庶務を取り仕切り、神殿長ティナの時間をやりくりする。 <a href="#voice-%E3%83%9E%E3%83%AA%E3%82%A8">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D030-flower">第30日号　神殿に咲く布の花</a></p></div>
+<div class="novelItem"><h3><a href="D030-stones.html">左の角がほしい</a></h3><div class="voice" data-names="ユノ ネム"><strong>視点　ユノ</strong>　街の初等学校に通う。昼休みにネムと石を並べる。 <a href="#voice-%E3%83%A6%E3%83%8E">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D030-stones">第30日号　中庭の小さな勝負</a></p></div>
+<div class="novelItem"><h3><a href="D029-box.html">干物で覚える</a></h3><div class="voice" data-names="干物屋の店員 ドーラ"><strong>視点　干物屋の店員</strong>　夕方の市場で、常連の顔を買っていく干物で覚える。 <a href="#voice-%E5%B9%B2%E7%89%A9%E5%B1%8B%E3%81%AE%E5%BA%97%E5%93%A1">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D029-box">第29日号　演奏中のドーラの銭箱から銀貨と銅貨　男を見た店員は急ぎの客と思い込む</a></p></div>
+<div class="novelItem"><h3><a href="D029-stamp.html">三枚の祝儀</a></h3><div class="voice" data-names="グレタ ダリア"><strong>視点　グレタ</strong>　古参の班長。班の中の揉めごとは両方から話を聞く。 <a href="#voice-%E3%82%B0%E3%83%AC%E3%82%BF">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D029-stamp">第29日号　ダリア、修繕の指示を否定　承認印は毎月まとめて押すと説明</a></p></div>
+<div class="novelItem"><h3><a href="D029-work.html">待つ人の欄</a></h3><div class="voice" data-names="マルタ"><strong>視点　マルタ</strong>　〈継ぎ縄〉の世話役。仲間の顔と好きな食べ物が結びついている。 <a href="#voice-%E3%83%9E%E3%83%AB%E3%82%BF">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D029-work">第29日号　帰り道を探し続けた二人、無登録の入坑をやめて荷役へ</a></p></div>
+<div class="novelItem"><h3><a href="D028-picture.html">怪盗は手をつながない</a></h3><div class="voice" data-names="リネット レティシア"><strong>視点　リネット</strong>　十歳の探偵助手。母のレティシアと美術商の会に来ている。 <a href="#voice-%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D028-picture">第28日号　母娘が「雨の橋」の展示室を確認　絵には触れず</a></p></div>
+<div class="novelItem"><h3><a href="D028-sound.html">左へ回る道</a></h3><div class="voice" data-names="〈継ぎ縄〉の一員 マルタ"><strong>視点　〈継ぎ縄〉の一員</strong>　地下へ採取に出る。今日の荷は一つと決められた。 <a href="#voice-%E3%80%88%E7%B6%99%E3%81%8E%E7%B8%84%E3%80%89%E3%81%AE%E4%B8%80%E5%93%A1">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D028-sound">第28日号　荷を一つに減らして再入坑　水音を聞いて引き返す</a></p></div>
+<div class="novelItem"><h3><a href="D028-taste.html">渋い梨、ひとつ</a></h3><div class="voice" data-names="ロゼ"><strong>視点　ロゼ</strong>　〈銀車輪商会〉の商人見習い。市場の値札を帳面に写して歩く。 <a href="#voice-%E3%83%AD%E3%82%BC">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D028-taste">第28日号　形が悪ければ半値か　ロゼ、二つの梨の味を入れ替える</a></p></div>
+<div class="novelItem"><h3><a href="D026-fourth.html">本日の魚</a></h3><div class="voice" data-names="モーラ"><strong>視点　モーラ</strong>　川沿いの食堂の女将。開店前に看板の下で足を止めた。 <a href="#voice-%E3%83%A2%E3%83%BC%E3%83%A9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D026-fourth">第26日号　看板に四匹目の魚　女将、描き手不明のまま調査を終了</a></p></div>
+<div class="novelItem"><h3><a href="D024-saucer.html">まちがいは三つ</a></h3><div class="voice" data-names="リネット レティシア"><strong>視点　リネット</strong>　母のレティシアが営む探偵事務所で助手を務める。 <a href="#voice-%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D024-saucer">第24日号　母の受け皿に偽の予告状　リネット、添削を受けられず</a></p></div>
+<div class="novelItem"><h3><a href="D023-escort.html">自分の声で</a></h3><div class="voice" data-names="ロザ ネッサ"><strong>視点　ロザ</strong>　仕事に合う人を紹介する。市場の出口で人を待っている。 <a href="#voice-%E3%83%AD%E3%82%B6">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D023-escort">第23日号　夜の荷の付き添い、ネッサが断った依頼にロザが名乗り</a></p></div>
+<div class="novelItem"><h3><a href="D023-frost.html">木陰は東へ動く</a></h3><div class="voice" data-names="チル エイル ティナ"><strong>視点　チル</strong>　神殿で暮らす氷の使い手。中庭で昼寝をするのが好き。 <a href="#voice-%E3%83%81%E3%83%AB">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D023-frost">第23日号　稽古の足は止まったが、昼寝は中断　中庭で洗濯物まで凍る</a></p></div>
+<div class="novelItem"><h3><a href="D022-pledge.html">売れない場所</a></h3><div class="voice" data-names="マルセラ"><strong>視点　マルセラ</strong>　古道具店〈昨日の宝箱〉の店主。売れない品にも置き場所がある。 <a href="#voice-%E3%83%9E%E3%83%AB%E3%82%BB%E3%83%A9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D022-pledge">第22日号　ドーラの楽器、店の控えに買い戻し条項　手付金で期限延長</a></p></div>
+<div class="novelItem"><h3><a href="D022-stone.html">妻と口をきかずに地下二階へ行く方法</a></h3><div class="voice" data-names="地下に潜る夫"><strong>視点　地下に潜る夫</strong>　妻と三十四年連れ添った。今は縄の話しかしていない。 <a href="#voice-%E5%9C%B0%E4%B8%8B%E3%81%AB%E6%BD%9C%E3%82%8B%E5%A4%AB">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D022-stone">第22日号　地下２階、石を一つ回収すると葉の向きが元通りに</a></p></div>
+<div class="novelItem"><h3><a href="D021-bridge.html">ねこのいる塀で曲がる</a></h3><div class="voice" data-names="エルナ チル"><strong>視点　エルナ</strong>　神殿の初等学校の先生。子供たちと道案内を作っている。 <a href="#voice-%E3%82%A8%E3%83%AB%E3%83%8A">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D021-bridge">第21日号　エルナの街案内、旅人が一人で橋まで到着</a></p></div>
+<div class="novelItem"><h3><a href="D021-shop.html">丁寧すぎるお客さま</a></h3><div class="voice" data-names="ネッサ"><strong>視点　ネッサ</strong>　〈宵待ち窓口〉で頼まれ事を引き受ける。今日は古道具屋で探し物。 <a href="#voice-%E3%83%8D%E3%83%83%E3%82%B5">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D021-shop">第21日号　〈宵待ち窓口〉、楽器の持ち出し依頼を受任　古道具店の店頭には見当たらず</a></p></div>
+<div class="novelItem"><h3><a href="D020-star.html">七つ目の数えかた</a></h3><div class="voice" data-names="レティシア"><strong>視点　レティシア</strong>　ルヴェール探偵事務所の所長。雨の朝に客を迎えた。 <a href="#voice-%E3%83%AC%E3%83%86%E3%82%A3%E3%82%B7%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D020-star">第20日号　七つ目の星は縫い代の中　傘に裏から灯りを当てて確認</a></p></div>
+<div class="novelItem"><h3><a href="D018-glove.html">左手だけ</a></h3><div class="voice" data-names="ラタ ソナ"><strong>視点　ラタ</strong>　ソナに服を縫ってもらっている女の子。人を持ち物で呼ぶ。 <a href="#voice-%E3%83%A9%E3%82%BF">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D018-glove">第18日号　相手に会わずに手袋を返したい　ラタが選んだ落とし物窓口</a></p></div>
+<div class="novelItem"><h3><a href="D018-range.html">お急ぎください</a></h3><div class="voice" data-names="誘導員 アガタ"><strong>視点　誘導員</strong>　人を安全な方へ案内する仕事で腕を折った。 <a href="#voice-%E8%AA%98%E5%B0%8E%E5%93%A1">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D018-range">第18日号　自動盾の反応範囲に退場口　負傷した誘導員は勤務に復帰</a></p></div>
+<div class="novelItem"><h3><a href="D017-lost.html">手袋のことだけ</a></h3><div class="voice" data-names="ルッツ"><strong>視点　ルッツ</strong>　剣を使う冒険者。落とし物を尋ねに〈帰り灯〉へ来た。 <a href="#voice-%E3%83%AB%E3%83%83%E3%83%84">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D017-lost">第17日号　落とし物の相談から襲撃の申告へ　ルッツが初めて事情を話す</a></p></div>
+<div class="novelItem"><h3><a href="D017-shield.html">四十八秒の順番</a></h3><div class="voice" data-names="エイル チル リィーア ティナ"><strong>視点　エイル</strong>　神殿の初等学校に通う。見学の決まりは手帳に残す。 <a href="#voice-%E3%82%A8%E3%82%A4%E3%83%AB">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D017-shield">第17日号　公開演習で自動盾が退場口に進出　停止までの48秒</a></p></div>
+<div class="novelItem"><h3><a href="D015-sail.html">帆を縫った人</a></h3><div class="voice" data-names="ソナ ラタ レナ ミモザ"><strong>視点　ソナ</strong>　衣装係。舞台の上着も、稽古をするラタの服も縫う。 <a href="#voice-%E3%82%BD%E3%83%8A">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D015-sail">第15日号　小舟の帆を試す一家にミモザが二人　下見のソナが目撃</a></p></div>
+<div class="novelItem"><h3><a href="D014-cover.html">犯人は表紙にいる</a></h3><div class="voice" data-names="イリス リネット"><strong>視点　イリス</strong>　街の初等学校に通う。リネットと同じ教室で学んでいる。 <a href="#voice-%E3%82%A4%E3%83%AA%E3%82%B9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D014-cover">第14日号　偽の表紙で口論、リネットが絵の中に隠れる</a></p></div>
+<div class="novelItem"><h3><a href="D013-parcels.html">読むのは妹</a></h3><div class="voice" data-names="運搬組の姉"><strong>視点　運搬組の姉</strong>　字を読む妹と二人で働く。荷を担ぐのは姉の役目。 <a href="#voice-%E9%81%8B%E6%90%AC%E7%B5%84%E3%81%AE%E5%A7%89">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D013-parcels">第13日号　殻虫が運んだ宛名は二枚とも読めた　それでも配達できない二包</a></p></div>
+<div class="novelItem"><h3><a href="D012-denial.html">はい、か、いいえで</a></h3><div class="voice" data-names="桶職人 ダリア"><strong>視点　桶職人</strong>　木を削って桶を作る。見舞金を受け取ったことがある。 <a href="#voice-%E6%A1%B6%E8%81%B7%E4%BA%BA">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D012-denial">第12日号　見舞金の受取人、回復後の支給を否定</a></p></div>
+<div class="novelItem"><h3><a href="D012-repair.html">口述につき乱筆</a></h3><div class="voice" data-names="整備工の娘 ヘルミ"><strong>視点　整備工の娘</strong>　父の言葉を手紙にして、修理を頼んだ人に届ける。 <a href="#voice-%E6%95%B4%E5%82%99%E5%B7%A5%E3%81%AE%E5%A8%98">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D012-repair">第12日号　留め具を直せる整備工が見つかる　夜の故障には対応できず</a></p></div>
+<div class="novelItem"><h3><a href="D011-night.html">席料は折半</a></h3><div class="voice" data-names="イダ"><strong>視点　イダ</strong>　元商人組合の書記。今は〈丸卓〉で揉めごとの仲裁をする。 <a href="#voice-%E3%82%A4%E3%83%80">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D011-night">第11日号　何晩置いても頼んだのは一晩　残りの保管料は店が負担</a></p></div>
+<div class="novelItem"><h3><a href="D011-rescue.html">踏んだ者</a></h3><div class="voice" data-names="救難一班の隊員"><strong>視点　救難一班の隊員</strong>　地下で動けなくなった人を迎えに、担架を持って出る。 <a href="#voice-%E6%95%91%E9%9B%A3%E4%B8%80%E7%8F%AD%E3%81%AE%E9%9A%8A%E5%93%A1">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D011-rescue">第11日号　匿名の通報から足場の破損を確認　救難班が別の道で負傷者を搬送</a></p></div>
+<div class="novelItem"><h3><a href="D011-rest.html">呼んでいい場合</a></h3><div class="voice" data-names="カティア リィーア"><strong>視点　カティア</strong>　捜査局の副支部長。リィーアが非番の日は支部を預かる。 <a href="#voice-%E3%82%AB%E3%83%86%E3%82%A3%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D011-rest">第11日号　支部長の非番、カティアが代行　リィーアは休養に</a></p></div>
+<div class="novelItem"><h3><a href="D010-parts.html">曲がったままで貸してください</a></h3><div class="voice" data-names="ベル ヘルミ"><strong>視点　ベル</strong>　学校に通う女の子。ヘルミさんの視線の先が気になる。 <a href="#voice-%E3%83%99%E3%83%AB">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D010-parts">第10日号　ベル、使用中の留め具は外さず　曲がった予備を修理の見本に</a></p></div>
+<div class="novelItem"><h3><a href="D008-bag.html">報告書に書けないこと</a></h3><div class="voice" data-names="テッサ ナディ"><strong>視点　テッサ</strong>　かつて荷札を書いていた捜査官。青い顔料の行方を追う。 <a href="#voice-%E3%83%86%E3%83%83%E3%82%B5">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D008-bag">第8日号　二袋分の控えに「一袋だけ」　顔料を引き取った店が証言</a></p></div>
+<div class="novelItem"><h3><a href="D008-four.html">胸の隠しに入る大きさ</a></h3><div class="voice" data-names="トビア コレット イゼル ロッカ ガス"><strong>視点　トビア</strong>　冒険者班〈道草〉の会計役。地図の予約を数えている。 <a href="#voice-%E3%83%88%E3%83%93%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D008-four">第8日号　案内図の予約票に四枚目　発注は受取人の確認後に</a></p></div>
+<div class="novelItem"><h3><a href="D008-source.html">誰が見たか</a></h3><div class="voice" data-names="ミナ"><strong>視点　ミナ</strong>　〈夕刊屋〉の編集人。噂の出どころを自分の足でたどる。 <a href="#voice-%E3%83%9F%E3%83%8A">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D008-source">第8日号　匿名図の情報源、荷運びが名前の提供を断る</a></p></div>
+<div class="novelItem"><h3><a href="D007-cart.html">五文字ぶん</a></h3><div class="voice" data-names="ルチア"><strong>視点　ルチア</strong>　朝報の市街担当記者。渡り場の様子を自分の目で確かめた。 <a href="#voice-%E3%83%AB%E3%83%81%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D007-cart">第7日号　「渡り場再開」に荷運び二組が問い合わせ　朝報が訂正札</a></p></div>
+<div class="novelItem"><h3><a href="D006-crate.html">字のきれいな人</a></h3><div class="voice" data-names="テッサ ヨハンナ"><strong>視点　テッサ</strong>　荷札を書く仕事から捜査官になった。帳面を見ると字の癖が気になる。 <a href="#voice-%E3%83%86%E3%83%83%E3%82%B5">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D006-crate">第6日号　青い顔料の二袋目、受取人の欄に「戻り箱七」</a></p></div>
+<div class="novelItem"><h3><a href="D006-crossing.html">空の籠</a></h3><div class="voice" data-names="採取組の男 デルマ"><strong>視点　採取組の男</strong>　十二年、同じ籠を背負って採取に出ている。 <a href="#voice-%E6%8E%A1%E5%8F%96%E7%B5%84%E3%81%AE%E7%94%B7">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D006-crossing">第6日号　渡り場から二人がかりで回収したのは空の籠　薬草は放棄</a></p></div>
+<div class="novelItem"><h3><a href="D005-last.html">三十本目の話をさせてほしい</a></h3><div class="voice" data-names="ガス イゼル ロッカ トビア"><strong>視点　ガス</strong>　冒険者班〈道草〉の弓使い。イゼルの風に合わせて射る。 <a href="#voice-%E3%82%AC%E3%82%B9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D005-last">第5日号　最後の一本でようやく真ん中　ガス、次は一本目に照準</a></p></div>
+<div class="novelItem"><h3><a href="D005-map.html">反対意見の原稿</a></h3><div class="voice" data-names="イゼル ガス ロッカ トビア"><strong>視点　イゼル</strong>　学院に通いながら、冒険者班〈道草〉で風の魔法を使う。 <a href="#voice-%E3%82%A4%E3%82%BC%E3%83%AB">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D005-map">第5日号　〈道草〉の案内図、表紙には四人の道具</a></p></div>
+<div class="novelItem"><h3><a href="D004-air.html">六時三十五分の人</a></h3><div class="voice" data-names="伝令班の若手 ヨルク"><strong>視点　伝令班の若手</strong>　地下から坑口まで、仲間から受け取った紙を運ぶ。 <a href="#voice-%E4%BC%9D%E4%BB%A4%E7%8F%AD%E3%81%AE%E8%8B%A5%E6%89%8B">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D004-air">第4日号　地下５階の温風、観測原票を分岐で引き継ぎ</a></p></div>
+<div class="novelItem"><h3><a href="D004-ballot.html">鍵のない箱</a></h3><div class="voice" data-names="オルネラ ブリナ フランカ"><strong>視点　オルネラ</strong>　冒険者ギルド〈帰り灯〉の長。七人のギルド長の会議で一票を投じる。 <a href="#voice-%E3%82%AA%E3%83%AB%E3%83%8D%E3%83%A9">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D004-ballot">第4日号　一票差で匿名の通報に道　まず七日間</a></p></div>
+<div class="novelItem"><h3><a href="D004-oven.html">剣は冷めてから持つ</a></h3><div class="voice" data-names="リィーア ティナ エイル オルガ"><strong>視点　リィーア</strong>　捜査局の支部長。妹のティナと剣の形のパンに挑む。 <a href="#voice-%E3%83%AA%E3%82%A3%E3%83%BC%E3%82%A2">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D004-oven">第4日号　支部長が先に押さえた窯の時間　姉妹の剣パン、柄まで無事</a></p></div>
+<div class="novelItem"><h3><a href="D003-glue.html">矢印の味</a></h3><div class="voice" data-names="ロッカ イゼル ガス トビア コレット"><strong>視点　ロッカ</strong>　冒険者班〈道草〉で、地下の帰り道に矢印を描く。 <a href="#voice-%E3%83%AD%E3%83%83%E3%82%AB">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D003-glue">第3日号　青い矢印、削れたのは魚の膠を使った方だけ</a></p></div>
+<div class="novelItem"><h3><a href="D002-gate.html">四十二番目の門について</a></h3><div class="voice" data-names="門を数える旅人"><strong>視点　門を数える旅人</strong>　これまでに四十一の門をくぐり、門の様子で街を品定めする。 <a href="#voice-%E9%96%80%E3%82%92%E6%95%B0%E3%81%88%E3%82%8B%E6%97%85%E4%BA%BA">人物紹介・登場短編 →</a></div><p>元の記事　<a class="novelSource" href="#D002-gate">第2日号　街の内と外で門の左右が逆　旅人の指摘で案内図に一工夫</a></p></div>
 </div></section>
 <section id="daily" hidden aria-label="一日の動き">
 <div class="chron">
@@ -831,6 +836,7 @@ function directory(isPerson,d,key,openOnly){
   if(list.length){
     panel.append($('h3',isPerson?key:reader.cases[key]),
       $('p',isPerson?contextIntro(key,d):'最終報道時の状況　'+reader.links[list.at(-1)][2]));
+    if(isPerson&&hasVoice(key))panel.append(link('登場短編を見る →','voice-'+encodeURIComponent(key)));
     historyList(panel,list,isPerson?key:null);return;
   }
   const head=$('div','','related');
@@ -864,6 +870,36 @@ function openReader(hash){
   if(location.hash==='#'+hash)route();
   else location.hash=hash;
 }
+const voiceSelect=byId('voiceSelect');
+const hasVoice=name=>!!name&&!!voiceSelect&&[...voiceSelect.options].some(o=>o.value===name);
+if(voiceSelect)voiceSelect.onchange=()=>openReader(voiceSelect.value?'voice-'+encodeURIComponent(voiceSelect.value):'novels');
+function showVoice(name){
+  if(!voiceSelect)return;
+  if(!hasVoice(name))name='';
+  voiceSelect.value=name;
+  const box=byId('voiceProfile');
+  box.replaceChildren();
+  let count=0,asVoice=0,profile='';
+  for(const item of document.querySelectorAll('.novelItem')){
+    const card=item.querySelector('.voice'),names=card?.dataset.names.split(' ')||[];
+    item.hidden=!!name&&!names.includes(name);
+    if(item.hidden||!name)continue;
+    count++;
+    if(names[0]===name){
+      asVoice++;
+      profile=card.querySelector('strong').nextSibling.textContent.trim();
+    }
+  }
+  if(!name)return;
+  box.append($('h3',name+'　登場 '+count+' 本（視点 '+asVoice+' 本）'));
+  profile ||= voiceSelect.selectedOptions[0].dataset.intro;
+  if(profile)box.append($('p',profile));
+  if(appearances.has(name)){
+    if(!profile)box.append($('p',contextIntro(name,lastIssue)));
+    box.append(link('人物別の記事',feature('person',name,lastIssue)),'　');
+  }
+  box.append(link('全短編に戻る','novels'));
+}
 function route(){
   let hash=location.hash.slice(1).replace(/^log-/,'');
   const target=articles.get(hash);
@@ -875,6 +911,12 @@ function route(){
     tab=({issue:'news',city:'city',day:'daily',person:'people',case:'cases',open:'cases',people:'people',cases:'cases'})[m[1]];
     if(m[3])try{key=decodeURIComponent(m[3])}catch{}
   }else if(['people','cases','popular','novels','city'].includes(hash))tab=hash;
+  let voice='';
+  if(hash.startsWith('voice-')){
+    tab='novels';
+    try{voice=decodeURIComponent(hash.slice(6))}catch{}
+  }
+  if(tab==='novels')showVoice(voice);
   if(tab==='news'&&d!==lastIssue){tab='archive';picker.value=d}
   if(tab==='daily')d=Math.min(d,lastIssue-1);
   for(const t of tabs){
